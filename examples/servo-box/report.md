@@ -2,13 +2,14 @@
 
 - 材料：`pla`
 - 设计包络：240 × 240 × 240 mm
-- 零件：9（打印 5 / 采购 4）
+- 零件：10（打印 6 / 采购 4）
 
 ## 零件
 
 | 件 | 类型 | 硬件 | 可信度 |
 |---|---|---|---|
 | base | print | - | - |
+| deck | print | - | - |
 | lid | print | - | - |
 | side_cover | print | - | - |
 | arm | print | - | - |
@@ -22,7 +23,7 @@
 
 | id | A ↔ B | 职责 | 方式 | 载荷 | 结论 |
 |---|---|---|---|---|---|
-| IF-01 | mcu ↔ base | locate,clamp | machine_screw_insert | compress 20 | ok |
+| IF-01 | mcu ↔ deck | locate,clamp | self_tap | compress 20 | ok |
 | IF-02 | servo ↔ base | locate,clamp | self_tap | pull 18 | ok |
 | IF-03 | base ↔ lid | locate,clamp,detach | magnet_pair | pull 8 | ok |
 | IF-04 | magnet_base ↔ base | clamp | press_fit | pull 2 | ok |
@@ -32,32 +33,31 @@
 | IF-08 | lid ↔ base | locate | pin_socket | none 0 | ok |
 | IF-09 | servo ↔ arm | transfer,detach | spline_mount | pull 9 | ok |
 | IF-10 | cable_clip ↔ base | clamp,detach | snap_hook | compress 3 | ok |
+| IF-11 | deck ↔ base | locate,clamp,detach | machine_screw_insert | compress 30 | ok |
 
-### IF-01 mcu ↔ base
-四颗 M3 机螺丝穿过板孔进热熔螺母；板载孔 Ø3.2
+### IF-01 mcu ↔ deck
+4 颗 M3 自攻进隔板柱；板载孔 Ø3.2，拆装 ≤5 次
 
 - 载荷：compress 20 N / 20 次，来源：假设: USB 插拔按压
-- 装配：第 2 步，方向 -Z，工具空间 16
+- 装配：第 4 步，方向 -Z，工具空间 14
 
 | 判据 | 要求 | 实际 | 结果 |
 |---|---|---|---|
-| screw_engagement_short | >= 3.0 mm | 6 | PASS |
-| insert_face_too_small | >= 14×14 | 14×14 | PASS |
-| insert_wall_thin | >= 3.0 | 3.0 | PASS |
-| insert_clearance_low | >= 15.0 | 16 | PASS |
-| tool_access_blocked | >= 3.5 | 8 | PASS |
+| self_tap_engagement_short | >= 6.0 mm | 6 | PASS |
+| self_tap_not_reusable | <= 5 次拆装 | 3 | PASS |
+| too_many_screws | <= 8 | 4 | PASS |
 
 - 假设：load_assumption
 
 ### IF-02 servo ↔ base
-耳孔在机身两侧，耳厚 2.5；仓底开轴孔和出线缺口
+耳孔距 28.3（图纸）；耳面高 8.5，M2.5 自攻进基座 5.5 mm
 
 - 载荷：pull 18 N / 5 次，来源：假设: 堵转反力 9 N ×2
-- 装配：第 3 步，方向 +Z，工具空间 8
+- 装配：第 2 步，方向 +Z，工具空间 10
 
 | 判据 | 要求 | 实际 | 结果 |
 |---|---|---|---|
-| self_tap_engagement_short | >= 4.0 mm | 5 | PASS |
+| self_tap_engagement_short | >= 5.0 mm | 5.5 | PASS |
 | self_tap_not_reusable | <= 5 次拆装 | 3 | PASS |
 | too_many_screws | <= 8 | 2 | PASS |
 
@@ -78,7 +78,7 @@
 - 假设：load_assumption
 
 ### IF-04 magnet_base ↔ base
-窝 Ø8.2 深 3.2，压入后点胶；底面不留通孔
+窝 Ø8.2 深 3.2，压入后点胶；磁铁座 12×12 贴在顶沿
 
 - 载荷：pull 2 N / 0 次，来源：假设: 装配后不拆
 - 装配：第 1 步，方向 -Z，工具空间 10
@@ -106,7 +106,7 @@
 - 假设：load_assumption
 
 ### IF-06 side_cover ↔ base
-2 颗 M3，拆开后仍留在主件上
+2 颗 M3 进内壁凸台的热熔螺母；侧盖沉台，拆开后螺钉仍留在主件上
 
 - 载荷：compress 10 N / 20 次，来源：假设: 手按压侧盖
 - 装配：第 5 步，方向 -X，工具空间 16
@@ -114,9 +114,9 @@
 | 判据 | 要求 | 实际 | 结果 |
 |---|---|---|---|
 | screw_engagement_short | >= 3.0 mm | 6 | PASS |
-| insert_face_too_small | >= 14×14 | 14×14 | PASS |
-| insert_wall_thin | >= 3.0 | 3.0 | PASS |
-| insert_clearance_low | >= 15.0 | 16 | PASS |
+| insert_face_too_small | >= 14×14 | 20×14 | PASS |
+| insert_wall_thin | >= 3.0 | 5.0 | PASS |
+| insert_clearance_low | >= 15.0 | 22 | PASS |
 | tool_access_blocked | >= 3.5 | 8 | PASS |
 
 - 假设：load_assumption
@@ -141,10 +141,10 @@
 | pin_depth_short | >= 5 | 6.0 | PASS |
 
 ### IF-09 servo ↔ arm
-花键咬合 4 mm + M2 中心螺丝；摆臂远端另设 Ø3 第二支点
+花键 Ø4.85 21T，咬合 4 mm + M2 中心螺丝；摆臂远端另设 Ø3 第二支点
 
 - 载荷：pull 9 N / 500 次，来源：假设: 0.18 N·m / 20 mm
-- 装配：第 4 步，方向 +Z，工具空间 6
+- 装配：第 7 步，方向 +Z，工具空间 6
 
 | 判据 | 要求 | 实际 | 结果 |
 |---|---|---|---|
@@ -166,11 +166,28 @@
 
 - 假设：load_assumption
 
+### IF-11 deck ↔ base
+隔板落在两侧支撑台上，2×M3 进热熔螺母 + 2×Ø3 销定位；先装舵机再落隔板
+
+- 载荷：compress 30 N / 10 次，来源：假设: PCB + 线束 150 g ×2
+- 装配：第 3 步，方向 -Z，工具空间 20
+
+| 判据 | 要求 | 实际 | 结果 |
+|---|---|---|---|
+| screw_engagement_short | >= 3.0 mm | 6 | PASS |
+| insert_face_too_small | >= 14×14 | 20×14 | PASS |
+| insert_wall_thin | >= 3.0 | 5.0 | PASS |
+| insert_clearance_low | >= 15.0 | 22 | PASS |
+| tool_access_blocked | >= 3.5 | 8 | PASS |
+
+- 假设：load_assumption
+
 ## 拆件
 
 | 件 | 朝向 | 支撑面积 | 支撑落点 | 定位 | 留螺钉 |
 |---|---|---|---|---|---|
-| base | +Z | 619.3 | other | lip | 4 |
+| base | +Z | 1254 | other | lip | 4 |
+| deck | +Z | 0 | - | pin | 2 |
 | lid | +Z | 0 | - | lip,magnet | 0 |
 | side_cover | +X | 0 | - | lip,pin | 2 |
 | arm | +Z | 0 | - | spline | 0 |

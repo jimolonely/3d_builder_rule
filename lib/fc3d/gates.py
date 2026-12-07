@@ -78,7 +78,7 @@ def best_orientation(shape: Part.Shape):
 
 
 def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
-          r_min: float = 0.35) -> dict:
+          r_min: float = 0.35, buy: tuple[str, ...] = ()) -> dict:
     env = PRINTER["machine"]["design_envelope_mm"]
     report = {"parts": {}, "interference": [], "issues": [], "pass": True}
 
@@ -86,17 +86,18 @@ def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
         b = shape.BoundBox
         size = [round(b.XLength, 2), round(b.YLength, 2), round(b.ZLength, 2)]
         solids = len(shape.Solids)
-        thin = thin_faces(shape, r_min)
+        thin = [] if name in buy else thin_faces(shape, r_min)
         part = {
             "size": size,
             "solids": solids,
             "volume_cm3": round(shape.Volume / 1000.0, 2),
             "thin_faces": thin,
+            "kind": "buy" if name in buy else "print",
         }
         if any(s > e + 1e-6 for s, e in zip(size, env)):
             report["issues"].append(f"{name}: 包络 {size} 超 {env}")
-        if solids != 1:
-            report["issues"].append(f"{name}: Solids={solids}（必须 1）")
+        if name not in buy and solids != 1:
+            report["issues"].append(f"{name}: Solids={solids}（打印件必须 1）")
         if thin:
             report["issues"].append(f"{name}: {len(thin)} 个细条面 (2A/P < {r_min})")
         report["parts"][name] = part
@@ -114,6 +115,8 @@ def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
 
     report["warnings"] = []
     for name, shape in objects.items():
+        if name in buy:
+            continue
         best = best_orientation(shape)
         report["parts"][name]["overhang_mm2"] = best["overhang_mm2"]
         report["parts"][name]["best_rotation"] = best["rotation"]

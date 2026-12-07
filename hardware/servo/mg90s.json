@@ -3,36 +3,36 @@
   "class": "servo",
   "name": "MG90S 9g 金属齿舵机",
   "trust": "typical",
-  "source": "公开图纸常见值；耳位/轴位必须实测后改 verified",
+  "source": "厂商图纸：33 全长 / 28.3 孔距 / 12.1 宽 / 22.5 高 / 轴心距端面 8 / Ø4.85 21T；耳高 3.5 与轴心方向待卡尺实测",
   "frame": {
     "origin": "机身底面中心",
     "z": "沿出轴方向（向上）",
     "x": "机身长边方向，+X 为出线侧",
     "note": "装入方向 = -Z"
   },
-  "envelope": { "l": 32.5, "w": 12.2, "h": 22.5 },
-  "body": { "l": 22.8, "w": 12.2, "h": 22.5 },
+  "envelope": { "l": 33.0, "w": 12.1, "h": 27.3 },
+  "body": { "l": 22.8, "w": 12.1, "h": 22.5 },
   "ears": {
-    "thickness": 2.5,
-    "z": 2.0,
+    "thickness": 2.7,
+    "z": 3.5,
     "holes": [
-      { "id": "ear_neg", "pos": [-13.75, 0, 2.0], "axis": [0, 0, 1], "dia": 2.0, "fastener": "M2" },
-      { "id": "ear_pos", "pos": [13.75, 0, 2.0], "axis": [0, 0, 1], "dia": 2.0, "fastener": "M2" }
+      { "id": "ear_neg", "pos": [-14.15, 0, 3.5], "axis": [0, 0, 1], "dia": 2.6, "fastener": "M2.5" },
+      { "id": "ear_pos", "pos": [14.15, 0, 3.5], "axis": [0, 0, 1], "dia": 2.6, "fastener": "M2.5" }
     ],
-    "note": "耳孔距 27.5（typical）"
+    "note": "孔距 28.3（图纸）；M2.5×8"
   },
   "shaft": {
-    "center": [3.0, 0, 22.5],
-    "dia": 4.8,
-    "height_above_body": 4.5,
-    "spline": "21T (typical)",
-    "note": "轴心相对机身底面中心偏 +X 3.0，必须实测"
+    "center": [3.3, 0, 22.5],
+    "dia": 4.85,
+    "height_above_body": 4.8,
+    "spline": "21T",
+    "note": "图纸 8 为轴心到机身端面距离：22.8/2 - 8 = 3.4，取 +3.3；方向待实测"
   },
   "wire": { "exit": "+X", "dia": 1.6, "notch_min": 4.0, "length": 250 },
   "mass_g": 13.4,
   "torque_nm": 0.18,
   "keepouts": [
-    { "id": "output_sweep", "type": "cylinder", "pos": [3.0, 0, 22.5], "axis": [0, 0, 1], "dia": 60, "len": 8 },
+    { "id": "output_sweep", "type": "cylinder", "pos": [3.3, 0, 22.5], "axis": [0, 0, 1], "dia": 60, "len": 8 },
     { "id": "wire_bend", "type": "box", "min": [11.4, -4, -2], "max": [30, 4, 10] }
   ],
   "checks": { "min_wall_mm": 1.6, "ear_screw_access_mm": 8 }

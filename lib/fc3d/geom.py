@@ -90,7 +90,7 @@ class Feature:
         self.checks += other.checks
         return self
 
-    def apply(self, base: Part.Shape | None) -> Part.Shape:
+    def apply(self, base: Part.Shape | None, strict: bool = True) -> Part.Shape:
         out = fuse([base]) if base is not None else None
         add = fuse(self.add)
         if add is not None:
@@ -99,6 +99,9 @@ class Feature:
             if out is None:
                 raise ValueError(f"{self.name}: 没有基础实体，无法挖孔")
             out = cut_all(out, self.cut)
+        if strict and self.failed():
+            ids = [c["id"] for c in self.failed()]
+            raise ValueError(f"{self.name} 自检失败：{ids}")
         return out.removeSplitter() if hasattr(out, "removeSplitter") else out
 
     def failed(self) -> list[dict]:

@@ -101,7 +101,7 @@ def screw_clearance_hole(pos, axis="-Z", fastener="M3", thickness=5.0,
     f = Feature("screw_clearance_hole")
     f.cut.append(cylinder(spec["clearance_hole"], thickness + 0.4, p - ax * 0.2, ax))
     if counterbore:
-        f.cut.append(cylinder(spec["cbore_dia"], spec["cbore_depth"] + 0.2, p, -ax))
+        f.cut.append(cylinder(spec["cbore_dia"], spec["cbore_depth"] + 0.2, p, ax))
     f.meta = {"fastener": fastener, "hole": spec["clearance_hole"],
               "counterbore": counterbore}
     return f
@@ -221,7 +221,7 @@ def lip_pair(pos, axis="+Z", w=90.0, h=70.0, wall=1.5, depth=2.0, gap=0.15,
 
 # 8 ------------------------------------------------------------------
 def pcb_standoffs(pcb: dict, origin, axis="+Z", standoff_h=5.0,
-                  fastener=None) -> Feature:
+                  fastener=None, mode="insert") -> Feature:
     ax = vec(axis)
     if abs(ax.z) < 0.99:
         raise ValueError("pcb_standoffs 只支持 ±Z 法向")
@@ -237,9 +237,14 @@ def pcb_standoffs(pcb: dict, origin, axis="+Z", standoff_h=5.0,
         fs = fastener or hole.get("fastener", "M3")
         lx, ly, _ = hole["pos"]
         world = o + Vector(lx, ly, 0)
-        f.merge(heat_insert_boss(world, ax, fs, height=standoff_h))
+        if mode == "self_tap":
+            boss = self_tap_boss(world, ax, fs, height=standoff_h)
+        else:
+            boss = heat_insert_boss(world, ax, fs, height=standoff_h)
+        f.merge(boss)
     f.meta["pcb"] = pcb["id"]
     f.meta["standoff_h"] = standoff_h
+    f.meta["mode"] = mode
     return f
 
 
