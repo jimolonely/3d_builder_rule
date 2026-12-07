@@ -1,0 +1,205 @@
+{
+  "name": "servo-box",
+  "material": "pla",
+  "assumptions": [
+    "整机质量约 150 g，手持搬运按 3 g 冲击",
+    "舵机 MG90S 堵转 0.18 N·m，摆臂 20 mm → 9 N",
+    "磁铁为 N42，吸力标 typical，未做拉脱实测"
+  ],
+  "parts": [
+    { "name": "base", "role": "print" },
+    { "name": "lid", "role": "print" },
+    { "name": "side_cover", "role": "print" },
+    { "name": "arm", "role": "print" },
+    { "name": "cable_clip", "role": "print" },
+    { "name": "servo", "role": "buy", "hardware": "servo.mg90s" },
+    { "name": "mcu", "role": "buy", "hardware": "pcb.esp32-s3-devkitc-1" },
+    { "name": "magnet_base", "role": "buy", "hardware": "magnet.d8x3" },
+    { "name": "magnet_lid", "role": "buy", "hardware": "magnet.d8x3" }
+  ],
+  "interfaces": [
+    {
+      "id": "IF-01",
+      "parts": ["mcu", "base"],
+      "role": ["locate", "clamp"],
+      "load": { "type": "compress", "n": 20, "cycles": 20, "source": "假设: USB 插拔按压" },
+      "method": "machine_screw_insert",
+      "context": {
+        "fastener": "M3", "engagement_mm": 6, "face_w_mm": 14, "face_h_mm": 14,
+        "wall_mm": 3.0, "vertical_clearance_mm": 16, "tool_access_mm": 8
+      },
+      "assembly": { "order": 2, "tool_axis": "-Z", "access_mm": 16 },
+      "notes": "四颗 M3 机螺丝穿过板孔进热熔螺母；板载孔 Ø3.2"
+    },
+    {
+      "id": "IF-02",
+      "parts": ["servo", "base"],
+      "role": ["locate", "clamp"],
+      "load": { "type": "pull", "n": 18, "cycles": 5, "source": "假设: 堵转反力 9 N ×2" },
+      "method": "self_tap",
+      "context": { "fastener": "M2", "engagement_mm": 5, "cycles": 3, "screws_per_part": 2 },
+      "assembly": { "order": 3, "tool_axis": "+Z", "access_mm": 8 },
+      "notes": "耳孔在机身两侧，耳厚 2.5；仓底开轴孔和出线缺口"
+    },
+    {
+      "id": "IF-03",
+      "parts": ["base", "lid"],
+      "role": ["locate", "clamp", "detach"],
+      "load": { "type": "pull", "n": 8, "cycles": 100, "source": "假设: 盖自重 3 倍 + 开启保持" },
+      "method": "magnet_pair",
+      "context": {
+        "d": 8, "t": 3, "count": 2, "grade": "N42", "register": "lip",
+        "wall_mm": 2.0, "temp_c": 30, "child_access": false
+      },
+      "assembly": { "order": 6, "tool_axis": "+Z", "access_mm": 0 },
+      "notes": "两颗 Ø8×3 对吸；止口承担剪切，磁铁只抗拉"
+    },
+    {
+      "id": "IF-04",
+      "parts": ["magnet_base", "base"],
+      "role": ["clamp"],
+      "load": { "type": "pull", "n": 2, "cycles": 0, "source": "假设: 装配后不拆" },
+      "method": "press_fit",
+      "context": { "interference_mm": 0.08, "chamfer_mm": 0.5, "load_n": 2 },
+      "assembly": { "order": 1, "tool_axis": "-Z", "access_mm": 10 },
+      "notes": "窝 Ø8.2 深 3.2，压入后点胶；底面不留通孔"
+    },
+    {
+      "id": "IF-05",
+      "parts": ["magnet_lid", "lid"],
+      "role": ["clamp"],
+      "load": { "type": "pull", "n": 2, "cycles": 0, "source": "假设: 装配后不拆" },
+      "method": "press_fit",
+      "context": { "interference_mm": 0.08, "chamfer_mm": 0.5, "load_n": 2 },
+      "assembly": { "order": 1, "tool_axis": "-Z", "access_mm": 10 },
+      "notes": "与 IF-04 同轴对吸"
+    },
+    {
+      "id": "IF-06",
+      "parts": ["side_cover", "base"],
+      "role": ["locate", "clamp", "detach"],
+      "load": { "type": "compress", "n": 10, "cycles": 20, "source": "假设: 手按压侧盖" },
+      "method": "machine_screw_insert",
+      "context": {
+        "fastener": "M3", "engagement_mm": 6, "face_w_mm": 14, "face_h_mm": 14,
+        "wall_mm": 3.0, "vertical_clearance_mm": 16, "tool_access_mm": 8
+      },
+      "assembly": { "order": 5, "tool_axis": "-X", "access_mm": 16 },
+      "notes": "2 颗 M3，拆开后仍留在主件上"
+    },
+    {
+      "id": "IF-07",
+      "parts": ["lid", "base"],
+      "role": ["locate"],
+      "load": { "type": "none", "n": 0, "cycles": 0, "source": "" },
+      "method": "lip_register",
+      "context": { "depth_mm": 2.0, "gap_mm": 0.15 },
+      "assembly": { "order": 6, "tool_axis": "+Z", "access_mm": 0 },
+      "notes": "止口深 2，单边 0.15；只定位，不承担夹紧"
+    },
+    {
+      "id": "IF-08",
+      "parts": ["lid", "base"],
+      "role": ["locate"],
+      "load": { "type": "none", "n": 0, "cycles": 0, "source": "" },
+      "method": "pin_socket",
+      "context": { "depth_mm": 6.0 },
+      "assembly": { "order": 6, "tool_axis": "+Z", "access_mm": 6 },
+      "notes": "Ø3 销 + 销套，先对准再推；与 IF-03 分工：销定位、磁铁夹紧"
+    },
+    {
+      "id": "IF-09",
+      "parts": ["servo", "arm"],
+      "role": ["transfer", "detach"],
+      "load": { "type": "pull", "n": 9, "cycles": 500, "source": "假设: 0.18 N·m / 20 mm" },
+      "method": "spline_mount",
+      "context": { "engagement_mm": 4.0, "axial_clamp": true, "second_support": true },
+      "assembly": { "order": 4, "tool_axis": "+Z", "access_mm": 6 },
+      "notes": "花键咬合 4 mm + M2 中心螺丝；摆臂远端另设 Ø3 第二支点"
+    },
+    {
+      "id": "IF-10",
+      "parts": ["cable_clip", "base"],
+      "role": ["clamp", "detach"],
+      "load": { "type": "compress", "n": 3, "cycles": 20, "source": "假设: 线束压紧" },
+      "method": "snap_hook",
+      "context": { "t_mm": 1.4, "length_mm": 17, "deflection_mm": 1.2, "cycles": 20 },
+      "assembly": { "order": 7, "tool_axis": "-Y", "access_mm": 0 },
+      "notes": "悬臂 17 mm，PLA 应变 0.87%，低于 1%"
+    }
+  ],
+  "parting": [
+    {
+      "part": "base",
+      "reasons": ["assembly", "access"],
+      "orientation": "+Z",
+      "support_area_mm2": 619.3,
+      "support_on": ["other"],
+      "support_note": "舵机仓顶部与耳座形成水平顶面",
+      "overhang_plan": "舵机仓改成底部开口 + 耳座下加 45° 斜撑；侧凸台改椭圆过渡",
+      "boss_crossed": false,
+      "locators": ["lip"],
+      "fasteners_left": 4,
+      "seam_face": "顶部檐口 0.4 凹槽",
+      "interface_refs": ["IF-03", "IF-07"],
+      "size_mm": [90, 70, 28],
+      "contains_parts": true
+    },
+    {
+      "part": "lid",
+      "reasons": ["assembly", "appearance"],
+      "orientation": "+Z",
+      "support_area_mm2": 0,
+      "support_on": [],
+      "boss_crossed": false,
+      "locators": ["lip", "magnet"],
+      "fasteners_left": 0,
+      "seam_face": "与底座同一条凹槽",
+      "interface_refs": ["IF-03", "IF-07"],
+      "size_mm": [90, 70, 10],
+      "contains_parts": true
+    },
+    {
+      "part": "side_cover",
+      "reasons": ["assembly", "access"],
+      "orientation": "+X",
+      "support_area_mm2": 0,
+      "support_on": [],
+      "boss_crossed": false,
+      "locators": ["lip", "pin"],
+      "fasteners_left": 2,
+      "seam_face": "侧面台阶，缝藏在 R1 阴角",
+      "interface_refs": ["IF-06"],
+      "size_mm": [60, 20, 28],
+      "contains_parts": true
+    },
+    {
+      "part": "arm",
+      "reasons": ["assembly"],
+      "orientation": "+Z",
+      "support_area_mm2": 0,
+      "support_on": [],
+      "boss_crossed": false,
+      "locators": ["spline"],
+      "fasteners_left": 0,
+      "seam_face": "-",
+      "interface_refs": ["IF-09"],
+      "size_mm": [50, 12, 8],
+      "contains_parts": false
+    },
+    {
+      "part": "cable_clip",
+      "reasons": ["assembly", "material"],
+      "orientation": "+Z",
+      "support_area_mm2": 0,
+      "support_on": [],
+      "boss_crossed": false,
+      "locators": ["snap"],
+      "fasteners_left": 0,
+      "seam_face": "-",
+      "interface_refs": ["IF-10"],
+      "size_mm": [30, 15, 10],
+      "contains_parts": false
+    }
+  ]
+}

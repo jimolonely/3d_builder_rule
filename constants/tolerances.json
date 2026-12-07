@@ -1,0 +1,27 @@
+{
+  "fits": {
+    "free": 0.2,
+    "locate": 0.12,
+    "slide": 0.2,
+    "press": [0.05, 0.10],
+    "snap_engagement_min": 0.8
+  },
+  "radii": {
+    "outer_min": 1.0,
+    "inner_min": 0.5,
+    "snap_root_min": 0.5,
+    "edge_chamfer": 0.5,
+    "seam_groove": 0.4
+  },
+  "hole_compensation_mm": 0.15,
+  "boss": {
+    "self_tap_outer_min": 7.0,
+    "insert_outer_extra_wall": 3.0
+  },
+  "assembly": {
+    "pin_lead_in_mm": 2.0,
+    "axial_play_mm": [0.3, 0.5],
+    "tool_clearance_mm": 2.0,
+    "insert_vertical_clearance_mm": 15.0
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "default_material": "pla",
+  "materials": {
+    "pla": {
+      "name": "PLA",
+      "verified": true,
+      "density_g_cm3": 1.24,
+      "allowable_strain": 0.01,
+      "z_strength_ratio": 0.4,
+      "screw_pullout_n_per_mm": { "M2": 20, "M2.5": 22, "M3": 25, "M4": 30 },
+      "max_service_c": 55,
+      "creep_limit_ratio": 0.3,
+      "note": "承力件旋合与拉脱按保守值，关键件实测"
+    },
+    "petg": {
+      "name": "PETG",
+      "verified": false,
+      "density_g_cm3": 1.27,
+      "allowable_strain": 0.03,
+      "z_strength_ratio": 0.6,
+      "screw_pullout_n_per_mm": { "M2": 22, "M2.5": 25, "M3": 28, "M4": 34 },
+      "max_service_c": 70,
+      "creep_limit_ratio": 0.4,
+      "note": "未验证：不参与自动放行，只给参考列"
+    }
+  },
+  "safety_factors": {
+    "cosmetic": 1.5,
+    "load": 2.0,
+    "safety": 3.0
+  },
+  "default_loads": {
+    "handheld_impact_factor": 3.0,
+    "static_factor": 1.5,
+    "servo_stall_factor": 1.5,
+    "push_n": 20.0,
+    "connector_pull_n": 20.0
+  }
+}

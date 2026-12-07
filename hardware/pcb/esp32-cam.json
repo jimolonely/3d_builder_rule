@@ -1,0 +1,28 @@
+{
+  "id": "pcb.esp32-cam",
+  "class": "pcb",
+  "name": "ESP32-CAM (OV2640)",
+  "trust": "typical",
+  "source": "模组常见外形；无标准安装孔，必须压板/卡槽",
+  "frame": {
+    "origin": "板中心（元件面）",
+    "z": "垂直板面向上（镜头面）",
+    "x": "沿长边，+X 为镜头侧",
+    "note": "装入方向 = -Z"
+  },
+  "envelope": { "l": 40.5, "w": 27.0, "h": 12.0 },
+  "thickness": 1.6,
+  "has_holes": false,
+  "component_max_h": 5.0,
+  "mounts": [],
+  "mount_options": ["clamp", "press", "double_sided_tape"],
+  "connectors": [
+    { "id": "usb", "side": "-X", "offset_z": 0, "w": 9.0, "h": 3.2 },
+    { "id": "fpc", "side": "+X", "offset_z": 0, "w": 16.0, "h": 1.2 }
+  ],
+  "camera": { "lens_dia": 8.0, "lens_h_above_pcb": 6.0, "fov_deg": 65 },
+  "mass_g": 10.0,
+  "keepouts": [
+    { "id": "lens_cone", "type": "cone", "pos": [10.0, 0, 6.0], "axis": [0, 0, 1], "dia_base": 8, "dia_top": 40, "len": 25 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "motor.28byj-48",
+  "class": "motor",
+  "name": "28BYJ-48 步进电机",
+  "trust": "typical",
+  "source": "常见规格；法兰孔距必须实测",
+  "frame": { "origin": "法兰背面中心", "z": "沿出轴方向", "x": "出线侧", "note": "装入方向 = -Z" },
+  "envelope": { "l": 35.0, "w": 35.0, "h": 45.0 },
+  "flange": {
+    "l": 35.0, "w": 35.0, "thickness": 2.0,
+    "holes": [
+      { "id": "f1", "pos": [-15.5, 0, 0], "axis": [0, 0, 1], "dia": 4.0, "fastener": "M4" },
+      { "id": "f2", "pos": [15.5, 0, 0], "axis": [0, 0, 1], "dia": 4.0, "fastener": "M4" }
+    ]
+  },
+  "boss": { "dia": 12.0, "height": 1.0 },
+  "shaft": { "dia": 5.0, "length": 9.5, "flat": true },
+  "wire": { "exit": "+X", "dia": 4.5, "notch_min": 8.0 },
+  "mass_g": 37.0,
+  "keepouts": [{ "id": "shaft_sweep", "type": "cylinder", "pos": [0, 0, 0], "axis": [0, 0, 1], "dia": 30, "len": 12 }]
+}

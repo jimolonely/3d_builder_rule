@@ -1,0 +1,17 @@
+{
+  "id": "magnet.d10x3",
+  "class": "magnet",
+  "name": "Ø10×3 钕磁铁 N42",
+  "trust": "typical",
+  "source": "吸力为 N42 典型估算，关键件拉脱实测",
+  "frame": { "origin": "磁铁中心", "z": "磁化方向", "x": "-", "note": "" },
+  "envelope": { "l": 10.0, "w": 10.0, "h": 3.0 },
+  "d": 10.0,
+  "t": 3.0,
+  "grade": "N42",
+  "pull_n": 16.5,
+  "pocket_dia": 10.2,
+  "pocket_depth": 3.2,
+  "mass_g": 1.8,
+  "mounts": []
+}
