@@ -1,0 +1,171 @@
+docs/interface-schema.md
+  s_5c41dd09d42bfb::t_931c1df0ed7bf9 17
+  s_5c41dd09d42bfb::t_6b78875aaf9da7 43-45
+lib/core/checks.py
+  s_5c41dd09d42bfb::t_b6914c4459efe2 1-46,48-123,125-150,153-174,176-294,298-366,380-382
+  s_5c41dd09d42bfb::t_e9de8e4726120a 295-297
+  s_5c41dd09d42bfb::t_9b0aac8f8b3562 151-152
+  s_5c41dd09d42bfb::t_f8b2cf008869e3 47,124
+  s_5c41dd09d42bfb::t_cd35d46c364701 175
+  s_5c41dd09d42bfb::t_353d18effeb840 367-379
+hardware/servo/mg90s.json
+  s_5c41dd09d42bfb::t_2c2e4b8107589c 1-39
+prompts/export.md
+  s_5c41dd09d42bfb::t_9c3e8bee87a7f2 1-43
+lib/core/cli.py
+  s_5c41dd09d42bfb::t_ef5bdd12067e39 1-110
+examples/servo-box/report.md
+  s_5c41dd09d42bfb::t_f9e3aee1a103ea 173
+  s_5c41dd09d42bfb::t_287797c5f155fb 1-172,174-190
+skills/add-component/SKILL.md
+  s_5c41dd09d42bfb::t_de36bbf70e64e2 1-95
+hardware/pcb/esp32-s3-devkitc-1.json
+  s_5c41dd09d42bfb::t_778ed877644679 1-31
+hardware/motor/nema17.json
+  s_5c41dd09d42bfb::t_1405d4ce13202a 1-24
+prompts/gate1-interface-plan.md
+  s_5c41dd09d42bfb::t_1f6bef5292595c 1-36
+tests/fc3d/check_primitives.py
+  s_5c41dd09d42bfb::t_33daec05990736 1-76
+hardware/_schema.json
+  s_5c41dd09d42bfb::t_ae663969202e38 31
+  s_5c41dd09d42bfb::t_7027d92acb5646 1-2,4-30,32-37
+  s_5c41dd09d42bfb::t_4cfeb3d7d6a8e6 3
+lib/core/__init__.py
+  s_5c41dd09d42bfb::t_a9ff5620f33240 1
+lib/core/schema.py
+  s_5c41dd09d42bfb::t_5c7625ded2fde5 1-44,46-258,262-363
+  s_5c41dd09d42bfb::t_18542ad0667f26 259-260
+  s_5c41dd09d42bfb::t_c0a97c73d7af87 45,261
+lib/core/parting.py
+  s_5c41dd09d42bfb::t_413220f5cd0cb0 1-4,6-14,16-42,44-49
+  s_5c41dd09d42bfb::t_d28dee8e2fad19 5
+  s_5c41dd09d42bfb::t_f9101f51dc5afc 43
+  s_5c41dd09d42bfb::t_96c59c30cd8423 15
+hardware/magnet/d10x3.json
+  s_5c41dd09d42bfb::t_dee04655011eb5 1-17
+rules/20-parting-print.md
+  s_5c41dd09d42bfb::t_05c39a0fec785a 1-52
+docs/todo-solidcraft.md
+  s_5c41dd09d42bfb::t_0e1143a3791d96 1-29
+hardware/pcb/esp32-cam.json
+  s_5c41dd09d42bfb::t_35ab6ae756b8e9 1-28
+tests/test_checks.py
+  s_5c41dd09d42bfb::t_5fa9c7f8227cd9 1-23,26-67
+  s_5c41dd09d42bfb::t_528b00d36b2846 24-25
+lib/fc3d/primitives.py
+  s_5c41dd09d42bfb::t_70349b805a00ed 38-39
+  s_5c41dd09d42bfb::t_0c79baccbbaffb 212-213
+  s_5c41dd09d42bfb::t_85b8b6a6bf497e 205
+  s_5c41dd09d42bfb::t_84d406cb6bb24e 175,180-181,194
+  s_5c41dd09d42bfb::t_a7ee6564326fe3 210
+  s_5c41dd09d42bfb::t_8b5f7e7fab371d 1-37,40-174,176-179,182-193,195-204,206-209,211,214-298
+README.md
+  s_5c41dd09d42bfb::t_e891dda7ffdd25 1-65
+lib/fc3d/gates.py
+  s_5c41dd09d42bfb::t_ff34e2cb2becde 85,114-123
+  s_eede8e0a932e0d::t_73fae6becd420e 1-84,86-113,124-128
+prompts/stage0.md
+  s_5c41dd09d42bfb::t_15b118be0dc551 1-22
+hardware/servo/mg996r.json
+  s_5c41dd09d42bfb::t_faa051f2bab364 1-37
+tests/test_project.py
+  s_5c41dd09d42bfb::t_fe08d2aa9a26a5 29-32
+  s_5c41dd09d42bfb::t_d2e285107954c5 1-28,33-43
+hardware/magnet/d8x3.json
+  s_5c41dd09d42bfb::t_41cad6a9089b29 1-17
+hardware/motor/28byj-48.json
+  s_5c41dd09d42bfb::t_06e7d29b7e7133 1-21
+examples/servo-box/project.json
+  s_5c41dd09d42bfb::t_384d9dff0275f1 136-139
+  s_5c41dd09d42bfb::t_ec5cc3d8878efe 102,107-108
+  s_5c41dd09d42bfb::t_64accc6da4addb 1-101,103-106,109-135,140-171,173-205
+  s_5c41dd09d42bfb::t_08bff82a415284 172
+rules/10-connection.md
+  s_5c41dd09d42bfb::t_de78db3244dc76 73-75
+  s_5c41dd09d42bfb::t_f1621cdabd8cce 27
+  s_5c41dd09d42bfb::t_ef8eebc40e9f9d 67
+examples/servo-box/build.py
+  s_5c41dd09d42bfb::t_2b8f3848f0cc8e 21
+  s_5c41dd09d42bfb::t_6b85e2af9a1bf9 48
+  s_5c41dd09d42bfb::t_05c39a0fec785a 19-20
+  s_5c41dd09d42bfb::t_11d68ae6341feb 1-18,22-47,49-149
+docs/decisions.md
+  s_5c41dd09d42bfb::t_858e061e247ed4 21-23
+  s_5c41dd09d42bfb::t_05c39a0fec785a 1-20,24-79
+hardware/measurements/_TEMPLATE.md
+  s_5c41dd09d42bfb::t_f76cc5c61fa46c 1-53
+prompts/gate2-interface-geometry.md
+  s_5c41dd09d42bfb::t_4a10a23c496b75 1-42
+lib/core/decide.py
+  s_5c41dd09d42bfb::t_637955e49d63c7 1-96
+rules/00-flow.md
+  s_5c41dd09d42bfb::t_05c39a0fec785a 1-67
+skills/interface-plan/SKILL.md
+  s_5c41dd09d42bfb::t_9dd1e31a2337c4 1-55
+prompts/parting.md
+  s_5c41dd09d42bfb::t_24bfa0835e51a9 1-34
+docs/checks.md
+  s_5c41dd09d42bfb::t_8123327d5f94ba 27-28
+  s_5c41dd09d42bfb::t_05c39a0fec785a 1-26,29-60
+.gitignore
+  s_5c41dd09d42bfb::t_4bac6fc10a873f 1-2,4-7
+  s_5c41dd09d42bfb::t_71637c5bf7e183 3
+tests/test_decide_cases.py
+  s_5c41dd09d42bfb::t_5ff67eaea1370f 1-53,56-67,75-76
+  s_5c41dd09d42bfb::t_1b76b7873adf57 54,68-74
+  s_5c41dd09d42bfb::t_8b4c81b9909b09 55
+AGENTS.md
+  s_5c41dd09d42bfb::t_05c39a0fec785a 1-68
+lib/solidcraft/__init__.py
+  s_5c41dd09d42bfb::t_d4219af61ba4cb 1-27
+lib/core/report.py
+  s_5c41dd09d42bfb::t_6b4c9163c9014e 6
+  s_5c41dd09d42bfb::t_fd199e057b53f5 1-5,7-80,84-101,112-129,131-133
+  s_5c41dd09d42bfb::t_05c39a0fec785a 130
+  s_5c41dd09d42bfb::t_a30319c79faf50 81-83,102-111
+tests/test_reject_cases.py
+  s_5c41dd09d42bfb::t_73ed707a7bd60b 1-99
+constants/fasteners.json
+  s_eede8e0a932e0d::t_f455a1a0936055 1-104
+constants/materials.json
+  s_eede8e0a932e0d::t_f659878c893be6 1-39
+constants/printer.json
+  s_eede8e0a932e0d::t_a5b15effd1a1fa 1-21
+constants/tolerances.json
+  s_eede8e0a932e0d::t_28ee7305794b12 1-27
+rules/30-strength.md
+  s_eede8e0a932e0d::t_31ed3a20f9eeca 1-64
+rules/40-tolerances.md
+  s_eede8e0a932e0d::t_28f2d95f8b574f 1-42
+examples/servo-box/gate2.json
+  s_5c41dd09d42bfb::t_d0d73a802423fb 1-205
+lib/fc3d/__init__.py
+  s_5c41dd09d42bfb::t_bf9e436a982356 1
+lib/fc3d/geom.py
+  s_5c41dd09d42bfb::t_8370d1898e7d55 1-122
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.16",
+  "base_commit_sha": "ded150d55facc1d845c8904e661fbc45a05da7a7",
+  "prompts": {},
+  "sessions": {
+    "s_5c41dd09d42bfb": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db06f70b7ffe8K4O2U06v8Z9MP",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "peng.wang09 <pegn.wang09@msxf.com>"
+    },
+    "s_eede8e0a932e0d": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_db03fa6daffeoTDPfs3vgmUaRt",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "peng.wang09 <pegn.wang09@msxf.com>"
+    }
+  }
+}
