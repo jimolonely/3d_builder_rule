@@ -14,6 +14,14 @@
 | G5 | C | 零件两两干涉体积 = 0（按接口允许的配合除外，需显式排除） |
 | G6 | C | 每个打印件 `len(Solids) == 1` |
 | G7 | C | 无细条面：面内切半径 2A/P ≥ 0.35 |
+| G8 | C | 无封闭空腔：`cavities == 0`（件里的空气必须通到外表面，否则装不进也洗不掉） |
+
+G8 的来历：舵机仓做成"材料里挖一个盒子"，B-rep 上合法，实物上等于把舵机封进
+密封盒——装不进去、支撑清不出来、也没法维修。判据是几何事实（内壳数 = 壳数 −
+实体数），不靠人看图：`lib/fc3d/gates.py::internal_cavities` /
+`lib/solidcraft/analysis.py::cavity_count`，否决逻辑只有 `lib/core/gate2.py` 一份。
+原语层再加一道：`servo_bay(..., open_to=...)` 必须显式声明开口面，否则报
+`servo_bay_blind`。
 
 ## 接口
 
@@ -57,5 +65,5 @@
 ## CAD 侧必须跑（C）
 
 `lib/fc3d/gates.py::gate2(...)`（FreeCAD）或 `lib/solidcraft/gates.py::gate2(...)`
-（SolidCraft）输出：包络、干涉、Solids、细条面、24 朝向悬垂面积、贴床面积。
+（SolidCraft）输出：包络、干涉、Solids、封闭空腔、细条面、24 朝向悬垂面积、贴床面积。
 报告逻辑共用 `lib/core/gate2.py`；任一不过 → 门 2 不通过。

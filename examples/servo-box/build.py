@@ -37,8 +37,8 @@ def build_base(servo, pcb):
     solid = Part.makeBox(BASE["l"], BASE["w"], BASE["h"],
                          Vector(-BASE["l"] / 2, -BASE["w"] / 2, 0))
 
-    # 舵机仓（真实耳位）
-    solid = P.servo_bay(servo, (-20, 0, 3)).apply(solid)
+    # 舵机仓（真实耳位）；open_to=0 = 从底面装进去，腔体切穿到底面，不留封闭空腔
+    solid = P.servo_bay(servo, (-20, 0, 3), open_to=0.0).apply(solid)
 
     # PCB 浅腔
     pocket = Part.makeBox(70, 54, 14, Vector(-35, -27, TOP - 14))

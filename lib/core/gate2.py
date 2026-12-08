@@ -5,7 +5,7 @@
 
     parts = {
         name: {"size": [x, y, z], "solids": int, "volume_cm3": float,
-               "thin_faces": [...]}
+               "thin_faces": [...], "cavities": int}
     }
     interference = [(a, b, volume_mm3), ...]
     orientations = {name: {"overhang_mm2", "bed_mm2", "height_mm", "rotation"}}
@@ -26,16 +26,22 @@ def build_report(parts: dict, interference: list | None = None,
         size = part["size"]
         solids = part["solids"]
         thin = part.get("thin_faces", [])
+        cavities = part.get("cavities", 0)
         report["parts"][name] = {
             "size": size,
             "solids": solids,
             "volume_cm3": part["volume_cm3"],
             "thin_faces": thin,
+            "cavities": cavities,
         }
         if any(s > e + 1e-6 for s, e in zip(size, env)):
             report["issues"].append(f"{name}: 包络 {size} 超 {env}")
         if solids != 1:
             report["issues"].append(f"{name}: Solids={solids}（必须 1）")
+        if cavities:
+            report["issues"].append(
+                f"{name}: {cavities} 个封闭空腔（里面的空气不通外面：装不进、洗不掉，"
+                f"打印出来就是个密闭盒；让位腔必须开口到外表面）")
         if thin:
             report["issues"].append(
                 f"{name}: {len(thin)} 个细条面 (2A/P < {r_min})")

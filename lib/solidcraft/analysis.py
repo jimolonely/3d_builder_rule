@@ -1,6 +1,6 @@
 """把 SolidCraft 的几何投影成 `lib/core` 要的数字。
 
-- `project_part`：bbox / solids / volume_cm3 / thin_faces
+- `project_part`：bbox / solids / volume_cm3 / thin_faces / cavities
 - `interference`：两件共同体积 mm³（用真实布尔求交）
 - `best_orientation`：24 个 90° 朝向的悬垂/贴床/高度
 
@@ -203,6 +203,22 @@ def solid_count(body: dict) -> int:
     return solids
 
 
+def cavity_count(body: dict) -> int:
+    """封闭空腔数：闭合体里体积为负的壳（外腔壳，即不通外表面的空气）。"""
+    if not body.get("closed", False):
+        return 0
+    pts = _vertices(body)
+    count = 0
+    for faces in _face_components(body):
+        volume = 0.0
+        for face in faces:
+            for tri in face.get("triangles", []):
+                volume += _tri_volume(*_tri(pts, tri))
+        if volume < -1e-9:
+            count += 1
+    return count
+
+
 # ---------------------------------------------------------------- 投影
 
 
@@ -238,6 +254,7 @@ def _part_from(rec: dict, body: dict, r_min: float) -> dict:
         "solids": solid_count(body),
         "volume_cm3": round(float(rec["volume_mm3"]) / 1000.0, 2),
         "thin_faces": thin_faces_of(body, r_min),
+        "cavities": cavity_count(body),
     }
 
 

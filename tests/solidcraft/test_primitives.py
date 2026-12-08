@@ -64,14 +64,14 @@ def test_pcb_standoffs_use_library_holes():
 
 def test_servo_bay_uses_absolute_ear_holes():
     servo = load_hardware("servo.mg90s")
-    f = P.servo_bay(servo, (0, 0, 0))
+    f = P.servo_bay(servo, (0, 0, 0), open_to=-1.0)
     assert f.meta["ear_holes"] == [h["pos"] for h in servo["ears"]["holes"]]
     assert f.failed() == []
 
 
 def test_servo_bay_ears_are_narrow_tabs_not_full_width():
     servo = load_hardware("servo.mg90s")
-    f = P.servo_bay(servo, (0, 0, 0))
+    f = P.servo_bay(servo, (0, 0, 0), open_to=-1.0)
     ears = servo["ears"]
     assert f.meta["ear_w"] == ears["w"]          # 不是整机宽
     assert f.meta["ear_z"] == ears["z"]
@@ -84,10 +84,16 @@ def test_servo_bay_ears_are_narrow_tabs_not_full_width():
     assert tab.center[2] - tab.height / 2 == ears["z"] - 0.4
 
 
+def test_servo_bay_refuses_blind_opening():
+    servo = load_hardware("servo.mg90s")
+    f = P.servo_bay(servo, (0, 0, 0), open_to=5.0)     # 开口落在机身自己的占位里
+    assert "servo_bay_blind" in {c["id"] for c in f.failed()}
+
+
 def test_servo_bay_rejects_impossible_ear_data():
     servo = load_hardware("servo.mg90s")
     servo["ears"]["w"] = servo["body"]["w"] + 2.0
-    f = P.servo_bay(servo, (0, 0, 0))
+    f = P.servo_bay(servo, (0, 0, 0), open_to=-1.0)
     assert "servo_ear_width_fits" in {c["id"] for c in f.failed()}
 
 

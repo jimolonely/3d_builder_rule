@@ -90,8 +90,9 @@ python3 examples/servo-box/build_solidcraft.py     # 5 件 + 门 2 + 朝向
 不许沿用旧数：
 
 - ✅ `examples/servo-box/gate2.json`：已在 FreeCAD 里重跑（`gate2()` PASS，
-  无细条面）。base 体积 342.46→342.47 cm³；悬垂 619.34→569.46 mm²——旧的
-  整宽耳座在仓底多出来 49.88 mm² 水平顶面，现在没了。
+  无细条面、`cavities=0`）。base 体积 342.46→341.58 cm³（耳朵改窄、仓体改成
+  从底面切穿）；悬垂 619.34→569.46 mm²——旧的整宽耳座在仓底多出来 49.88 mm²
+  水平顶面，现在没了。
 - ⏳ `examples/servo-box/gate2-solidcraft.json`：本机 `solidcraft-cli` 的
   AppImage 起不来（`GLIBC_2.32/2.33/2.34 not found`），`tests/solidcraft/
   test_geometry.py` 整组因此变红（改耳座前就是红的）。上面「验证」表里的

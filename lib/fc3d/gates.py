@@ -75,6 +75,15 @@ def best_orientation(shape: Part.Shape):
     return best
 
 
+def internal_cavities(shape: Part.Shape) -> int:
+    """封闭空腔数 = 壳数 − 实体数：每个实体只该有一层外壳。
+
+    内壳 = 包在材料里、不通外表面的空气（舵机仓做成盲腔、盲孔加工不出来都算）。
+    这样的件装不进东西，也没法清洗/取出支撑。
+    """
+    return sum(len(sol.Shells) for sol in shape.Solids) - len(shape.Solids)
+
+
 def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
           r_min: float = 0.35) -> dict:
     from core import gate2 as shared
@@ -88,6 +97,7 @@ def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
             "solids": len(shape.Solids),
             "volume_cm3": round(shape.Volume / 1000.0, 2),
             "thin_faces": thin_faces(shape, r_min),
+            "cavities": internal_cavities(shape),
         }
 
     interferences = []

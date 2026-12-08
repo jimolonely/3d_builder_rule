@@ -267,9 +267,13 @@ def pcb_standoffs(pcb: dict, origin, axis="+Z", standoff_h=5.0,
 
 
 # 9 ------------------------------------------------------------------
-def servo_bay(servo: dict, origin, axis="+Z", wall=2.0, clearance=0.4,
+def servo_bay(servo: dict, origin, open_to, axis="+Z", wall=2.0, clearance=0.4,
               ledge=True) -> Feature:
     """按硬件库真实外形建舵机仓：机身腔 + 耳座（含开口槽） + 出轴槽 + 出线缺口。
+
+    `open_to`（**必填**）= 这个仓必须开口到的那个外表面的 z（零件底面或顶面）。
+    不给就是盲腔——材料里包着一段空气，舵机装不进、支撑也清不掉，门 2 会按
+    封闭空腔否决。给了以后腔体沿 -Z 或 +Z 一直切穿到那个面。
 
     耳座只做到"让位"：耳宽 `ears.w`、耳长 `(env.l-body.l)/2`、耳厚
     `ears.thickness`、耳下表面高度 `ears.z` 全部来自硬件库。螺钉孔不在这里挖——
@@ -287,10 +291,15 @@ def servo_bay(servo: dict, origin, axis="+Z", wall=2.0, clearance=0.4,
     wire = servo["wire"]
     f = Feature("servo_bay")
 
+    # 腔体沿装入方向切穿到 open_to 那个面；否则就是封闭空腔
+    if open_to <= o[2]:
+        z_lo, z_hi = open_to - 1.0, o[2] + body["h"] + 0.5
+    else:
+        z_lo, z_hi = o[2] - 0.5, open_to + 1.0
     f.cut.append(oriented_box_from_origin(
-        body["l"] + clearance, body["w"] + clearance, body["h"] + 0.5,
+        body["l"] + clearance, body["w"] + clearance, z_hi - z_lo,
         (o[0] - (body["l"] + clearance) / 2,
-         o[1] - (body["w"] + clearance) / 2, o[2] - 0.5)))
+         o[1] - (body["w"] + clearance) / 2, z_lo)))
 
     ear_w = ears.get("w") or env["w"]
     ear_z = ears["z"]
@@ -320,8 +329,14 @@ def servo_bay(servo: dict, origin, axis="+Z", wall=2.0, clearance=0.4,
               "ear_holes": [h["pos"] for h in ears["holes"]],
               "ear_w": ear_w, "ear_z": ear_z,
               "hole_type": ears.get("hole_type", "hole"),
+              "open_to": open_to,
               "shaft_center": sc, "body": body}
     f.checks = [
+        check("servo_bay_blind",
+              f"open_to 必须在机身之外（<= {round(o[2], 3)} 或 >= "
+              f"{round(o[2] + body['h'], 3)}）", open_to,
+              open_to <= o[2] + 1e-6 or open_to >= o[2] + body["h"] - 1e-6,
+              "开口面落在舵机自己的占位里 = 舵机把腔堵死，还是装不进"),
         *checks.servo_ear_checks(servo),
         check("servo_wall_thin", ">= 1.6", wall, wall >= 1.6),
         check("servo_wire_notch", f">= {wire['notch_min']}", wx,

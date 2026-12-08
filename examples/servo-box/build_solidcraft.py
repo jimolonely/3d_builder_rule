@@ -38,7 +38,7 @@ def build_base(servo, pcb):
                       origin=(-BASE["l"] / 2, -BASE["w"] / 2, 0), body="base")
 
     # 舵机仓（真实耳位）
-    solid = P.servo_bay(servo, (-20, 0, 3)).apply(solid)
+    solid = P.servo_bay(servo, (-20, 0, 3), open_to=0.0).apply(solid)
 
     # PCB 浅腔
     solid = solid.cut_box(70, 54, 14, origin=(-35, -27, TOP - 14))

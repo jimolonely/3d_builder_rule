@@ -68,6 +68,7 @@ from solidcraft import primitives, gates
 - 禁止把采购件当立方体：舵机必须用耳孔绝对坐标，PCB 必须用孔阵或卡槽。
 - 禁止磁铁单独承受剪切；禁止胶作为唯一定位。
 - 禁止支撑落在配合面 / 外观面 / 密封面。
+- 禁止封闭空腔（`cavities ≠ 0`）：让位腔必须开口到外表面，否则等于把东西封进密闭盒。
 - 禁止分型面穿过受力凸台、舵机耳座、热熔螺母柱。
 - 禁止"估算值"静默进几何：必须标 `typical`/`placeholder` 并进待实测清单。
 - 禁止手算坐标写死；用 `lib/fc3d/primitives` / `lib/solidcraft/primitives` 或参数化脚本生成。

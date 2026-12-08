@@ -104,6 +104,22 @@ def test_ear_z_outside_body_is_refused():
     assert "servo_ear_z_inside" in failed
 
 
+def test_gate2_rejects_closed_cavity():
+    """封闭空腔 = 装不进去的腔，门 2 直接否决。"""
+    from lib.core.gate2 import build_report
+
+    ok = build_report({"base": {"size": [10, 10, 10], "solids": 1,
+                                "volume_cm3": 1.0, "thin_faces": [],
+                                "cavities": 0}})
+    assert ok["pass"] and ok["parts"]["base"]["cavities"] == 0
+
+    bad = build_report({"base": {"size": [10, 10, 10], "solids": 1,
+                                 "volume_cm3": 0.9, "thin_faces": [],
+                                 "cavities": 1}})
+    assert not bad["pass"]
+    assert any("封闭空腔" in issue for issue in bad["issues"])
+
+
 def test_unknown_hardware_is_refused():
     with pytest.raises(KeyError) as exc:
         load_hardware("servo.nope")
