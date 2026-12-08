@@ -82,5 +82,29 @@ blind = P.servo_bay(servo, (0, 0, 0), open_to=5.0)
 expect("blind bay refused",
        any(c["id"] == "servo_bay_blind" for c in blind.failed()))
 
+# 装配路径：耳朵是硬挡块，让位必须通到装入面
+import os
+import core
+from fc3d import gates
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(
+    os.path.abspath(core.__file__))))
+ex = {}
+build_py = os.path.join(REPO, "examples/servo-box/build.py")
+ex = {"__name__": "servo_box_build", "__file__": build_py}
+exec(compile(open(build_py).read(), build_py, "exec"), ex)
+mock = ex["servo_mock"](servo)
+
+
+def host_with(**kw):
+    box = Part.makeBox(100, 80, 50, Vector(-50, -40, 0))
+    return P.servo_bay(servo, (-20, 0, 3), open_to=0.0, **kw).apply(box)
+
+
+v_open = gates.insertion_clearance(mock, host_with(), "+Z")
+expect("servo slides in along +Z", v_open == 0.0, f"{v_open} mm3")
+v_blocked = gates.insertion_clearance(mock, host_with(ledge=False), "+Z")
+expect("ears blocking the opening are caught", v_blocked > 0,
+       f"{v_blocked} mm3")
+
 print("")
 print(("ALL PASS" if not FAILS else f"{len(FAILS)} FAILED: {FAILS}"))

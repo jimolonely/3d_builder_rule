@@ -120,6 +120,23 @@ def test_gate2_rejects_closed_cavity():
     assert any("封闭空腔" in issue for issue in bad["issues"])
 
 
+def test_gate2_rejects_blocked_insertion_path():
+    """腔通着不等于装得进：路径上撞到料也要否决。"""
+    from lib.core.gate2 import build_report
+
+    part = {"size": [10, 10, 10], "solids": 1, "volume_cm3": 1.0,
+            "thin_faces": [], "cavities": 0}
+
+    ok = build_report({"base": part}, insertions=[("servo", "base", "+Z", 0.0)])
+    assert ok["pass"] and ok["insertion"][0]["volume_mm3"] == 0.0
+
+    bad = build_report({"base": part},
+                       insertions=[("servo", "base", "+Z", 833.19)])
+    assert not bad["pass"]
+    assert any("装不进" in issue for issue in bad["issues"])
+    assert bad["insertion"][0]["direction"] == "+Z"
+
+
 def test_unknown_hardware_is_refused():
     with pytest.raises(KeyError) as exc:
         load_hardware("servo.nope")

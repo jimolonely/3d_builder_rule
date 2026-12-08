@@ -303,15 +303,19 @@ def servo_bay(servo: dict, origin, open_to, axis="+Z", wall=2.0, clearance=0.4,
 
     ear_w = ears.get("w") or env["w"]
     ear_z = ears["z"]
+    ear_bot = o[2] + ear_z
+    ear_top = ear_bot + ears["thickness"]
     if ledge:
-        ear_t = ears["thickness"] + clearance
         ear_l = (env["l"] - body["l"]) / 2 + clearance
-        z0 = o[2] + ear_z - clearance              # 耳下表面 − 间隙
+        # 耳让位必须从装入面一路通到耳朵的另一侧：耳朵是硬挡块，只在耳朵高度
+        # 切一条 2.9 的槽 = 舵机推到一半卡死在开口上，等于没开口
+        ez_lo = min(open_to, ear_bot)
+        ez_hi = max(open_to, ear_top) + 1.0
         for sgn in (-1, 1):
             x = o[0] + sgn * ((body["l"] + env["l"]) / 4)
             f.cut.append(oriented_box_from_origin(
-                ear_l, ear_w + clearance, ear_t,
-                (x - ear_l / 2, o[1] - (ear_w + clearance) / 2, z0)))
+                ear_l, ear_w + clearance, ez_hi - ez_lo,
+                (x - ear_l / 2, o[1] - (ear_w + clearance) / 2, ez_lo)))
 
     sc = shaft["center"]
     f.cut.append(Cylinder(shaft["dia"] + 1.0,

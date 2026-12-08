@@ -8,6 +8,7 @@
                "thin_faces": [...], "cavities": int}
     }
     interference = [(a, b, volume_mm3), ...]
+    insertions = [(part, host, direction, volume_mm3), ...]
     orientations = {name: {"overhang_mm2", "bed_mm2", "height_mm", "rotation"}}
 """
 
@@ -18,7 +19,8 @@ from .schema import PRINTER
 
 def build_report(parts: dict, interference: list | None = None,
                  orientations: dict | None = None, r_min: float = 0.35,
-                 overhang_warn: float = 100.0) -> dict:
+                 overhang_warn: float = 100.0,
+                 insertions: list | None = None) -> dict:
     env = PRINTER["machine"]["design_envelope_mm"]
     report = {"parts": {}, "interference": [], "issues": [], "pass": True}
 
@@ -51,6 +53,16 @@ def build_report(parts: dict, interference: list | None = None,
         report["interference"].append(rec)
         if vol > 1e-6:
             report["issues"].append(f"干涉 {a}↔{b}: {vol:.2f} mm³")
+
+    report["insertion"] = []
+    for part, host, direction, vol in insertions or []:
+        report["insertion"].append({"part": part, "host": host,
+                                    "direction": direction,
+                                    "volume_mm3": round(vol, 3)})
+        if vol > 1e-6:
+            report["issues"].append(
+                f"{part} 沿 {direction} 装不进 {host}: 路径上撞到 {vol:.2f} mm³"
+                f"（开口没让开耳朵/法兰/插头，或这件得拆开装）")
 
     report["pass"] = not report["issues"]
 

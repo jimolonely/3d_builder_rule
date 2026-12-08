@@ -11,6 +11,8 @@ import FreeCAD as App
 import Part
 from FreeCAD import Vector
 
+from .geom import vec
+
 
 def thin_faces(shape: Part.Shape, r_min: float = 0.35) -> list[dict]:
     out = []
@@ -84,12 +86,42 @@ def internal_cavities(shape: Part.Shape) -> int:
     return sum(len(sol.Shells) for sol in shape.Solids) - len(shape.Solids)
 
 
+def insertion_clearance(part: Part.Shape, host: Part.Shape, direction="+Z",
+                        step: float = 0.5) -> float:
+    """把采购件沿 direction 从外面推进去，回路上与打印件的**最大**干涉体积。
+
+    这是"装得进去吗"的直接判据：>0 表示装配路径上撞到了材料——耳朵/法兰/插头
+    没被让开，或者这件本来就得拆开装。0 才叫能装。
+    """
+    d = vec(direction).normalize()
+    bb = host.BoundBox
+    travel = (abs(bb.XLength * d.x) + abs(bb.YLength * d.y)
+              + abs(bb.ZLength * d.z) + 2.0)
+    worst = 0.0
+    i = 0
+    while i * step <= travel:
+        t = i * step
+        probe = part.copy()
+        probe.translate(Vector(-d.x * t, -d.y * t, -d.z * t))
+        hit = probe.common(host).Volume
+        if hit > worst:
+            worst = hit
+        i += 1
+    return round(worst, 3)
+
+
 def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
-          r_min: float = 0.35) -> dict:
+          r_min: float = 0.35,
+          insertions: list[tuple[str, str, str]] | None = None,
+          judged: list[str] | None = None) -> dict:
+    """`judged` = 按打印件判据走的件名（默认全部）。采购件只参与干涉/装入。"""
     from core import gate2 as shared
 
+    keep = set(judged) if judged is not None else set(objects)
     parts = {}
     for name, shape in objects.items():
+        if name not in keep:
+            continue
         b = shape.BoundBox
         parts[name] = {
             "size": [round(b.XLength, 2), round(b.YLength, 2),
@@ -106,9 +138,18 @@ def gate2(objects: dict, pairs: list[tuple[str, str]] | None = None,
             continue
         interferences.append((a, b, objects[a].common(objects[b]).Volume))
 
+    fits = []
+    for part, host, direction in insertions or []:
+        if part not in objects or host not in objects:
+            continue
+        fits.append((part, host, direction,
+                     insertion_clearance(objects[part], objects[host],
+                                         direction)))
+
     orientations = {name: best_orientation(shape)
-                    for name, shape in objects.items()}
-    return shared.build_report(parts, interferences, orientations, r_min)
+                    for name, shape in objects.items() if name in keep}
+    return shared.build_report(parts, interferences, orientations, r_min,
+                               insertions=fits)
 
 
 def orientation_report(objects: dict) -> dict:

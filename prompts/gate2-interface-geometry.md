@@ -38,6 +38,7 @@ report = gates.gate2(parts, pairs=[("base","lid"), ("base","side_cover")])
 | 干涉（按对） | mm³ | 目标 0 |
 | Solids | | 必须 1 |
 | 封闭空腔 `cavities` | | 必须 0（装不进/洗不掉） |
+| 装入路径干涉（`insertions`） | mm³ | 必须 0（耳朵/法兰被让开） |
 | 细条面 2A/P | | 必须无 <0.35 |
 | 24 朝向最优悬垂 | mm² | 是否可接受 |
 | 待实测清单 | | 必须清零才导出 |
@@ -46,6 +47,7 @@ report = gates.gate2(parts, pairs=[("base","lid"), ("base","side_cover")])
 
 - 干涉 → 改配合/让位，不许"装配时挤一挤"；
 - 封闭空腔 → 让位腔切穿到外表面（`servo_bay(..., open_to=零件底面 z)`），不许做成盲腔；
+- 装入路径撞料 → 让位沿装入方向通到挡块另一侧（耳朵/法兰/插头），不是"开个槽就行"；
 - 细条 → 加宽/搭台（`rules/30-strength.md`）；
 - 悬垂 → 倒角/翻转/拆件，不许默认上支撑；
 - 待实测非空 → 回 `skills/add-component` 补数。

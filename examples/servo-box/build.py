@@ -1,4 +1,7 @@
-"""servo-box 示例：5 个打印件 + 7 类接口，用接口原语生成并跑门 2。
+"""servo-box 示例：5 个打印件 + 采购舵机实体 + 7 类接口，用接口原语生成并跑门 2。
+
+`servo_mock()` 按 hardware/ 把舵机做成实体，`("servo","base")` 走同一份门 2 判据做
+装配干涉——采购件装不进仓，这里就会红。
 
 在 FreeCAD 里执行（agent 通过 MCP）：
     exec(open("<repo>/examples/servo-box/build.py").read())
@@ -26,6 +29,7 @@ COLORS = {
     "side_cover": (0.95, 0.62, 0.25),
     "arm": (0.30, 0.75, 0.55),
     "cable_clip": (0.80, 0.35, 0.45),
+    "servo": (0.15, 0.15, 0.18),
 }
 
 BASE = dict(l=100, w=80, h=50)
@@ -103,6 +107,44 @@ def build_cable_clip():
     return hook.apply(plate)
 
 
+# 采购件实体化 -------------------------------------------------------
+SERVO_AT = (-20, 0, 3)          # 舵机基准点（机身底面中心）在 base 里的位置
+
+
+def servo_mock(servo):
+    """按硬件库外形把舵机做成实体：机身 + 两只耳（含开口槽）+ 出轴。
+
+    采购件也当实体算，装配干涉才有意义——耳朵画宽了/挪错端，`gate2` 的
+    `("servo", "base")` 那一对立刻能看见。坐标全部来自 hardware/，不手算。
+    """
+    b, env, ears, sh = (servo["body"], servo["envelope"],
+                        servo["ears"], servo["shaft"])
+    solid = Part.makeBox(b["l"], b["w"], b["h"],
+                         Vector(-b["l"] / 2, -b["w"] / 2, 0))
+    ear_l = (env["l"] - b["l"]) / 2
+    for sgn in (-1, 1):
+        x0 = sgn * b["l"] / 2 - (ear_l if sgn < 0 else 0)
+        solid = solid.fuse(Part.makeBox(
+            ear_l, ears["w"], ears["thickness"],
+            Vector(x0, -ears["w"] / 2, ears["z"])))
+    for hole in ears["holes"]:
+        hx, hy = hole["pos"][0], hole["pos"][1]
+        d = hole["dia"]
+        solid = solid.cut(Part.makeCylinder(
+            d / 2, ears["thickness"] + 2, Vector(hx, hy, ears["z"] - 1),
+            Vector(0, 0, 1)))
+        if ears.get("hole_type") == "slot_open":
+            sgn = 1 if hx >= 0 else -1
+            x_out = sgn * env["l"] / 2            # 槽朝耳端开口
+            solid = solid.cut(Part.makeBox(
+                abs(x_out - hx), d, ears["thickness"] + 2,
+                Vector(min(hx, x_out), hy - d / 2, ears["z"] - 1)))
+    solid = solid.fuse(Part.makeCylinder(
+        sh["dia"] / 2, sh["height_above_body"],
+        Vector(sh["center"][0], sh["center"][1], b["h"]), Vector(0, 0, 1)))
+    return solid.translate(Vector(*SERVO_AT))
+
+
 def build_all():
     servo = load_hardware("servo.mg90s")
     pcb = load_hardware("pcb.esp32-s3-devkitc-1")
@@ -118,25 +160,58 @@ def build_all():
     return parts
 
 
-def run(verbose=True):
+def build_assembly():
+    """打印件 + 采购件实体（舵机），给装配干涉和出图用。"""
     parts = build_all()
-    report = gates.gate2(parts, pairs=[("base", "lid"), ("base", "side_cover")])
-    report["orientation"] = gates.orientation_report(parts)
+    parts["servo"] = servo_mock(load_hardware("servo.mg90s"))
+    return parts
+
+
+def run(verbose=True):
+    printed = build_all()
+    parts = build_assembly()
+    report = gates.gate2(
+        parts,
+        pairs=[("base", "lid"), ("base", "side_cover")],
+        insertions=[("servo", "base", "+Z")],   # 舵机从底面往里推
+        judged=list(printed),
+    )
     report["colors"] = COLORS
+    report["orientation"] = gates.orientation_report(printed)
     if verbose:
         print(json.dumps(report, ensure_ascii=False, indent=2))
-    return parts, report
+    return printed, report
 
 
 def make_document(doc_name="servo_box"):
     import FreeCAD as App
-    parts = build_all()
+    parts = build_assembly()
     doc = App.newDocument(doc_name)
     for name, shape in parts.items():
         obj = doc.addObject("Part::Feature", name)
         obj.Shape = shape
         if obj.ViewObject is not None:
             obj.ViewObject.ShapeColor = COLORS.get(name, (0.7, 0.7, 0.7))
+    doc.recompute()
+    return doc, parts
+
+
+EXPLODE = {                     # 爆炸位移（只看装配关系，不参与判据）
+    "base": (0, 0, 0),
+    "servo": (0, 0, -40),       # 舵机从底面装进去，所以往下爆
+    "lid": (0, 0, 95),
+    "side_cover": (70, 0, 0),
+    "arm": (60, 40, 55),
+    "cable_clip": (0, -60, 0),
+}
+
+
+def make_exploded_document(doc_name="servo_box_exploded"):
+    import FreeCAD as App
+    doc, parts = make_document(doc_name)
+    for name, obj in ((o.Name, o) for o in doc.Objects):
+        off = EXPLODE.get(name, (0, 0, 0))
+        obj.Placement.Base = Vector(*off)
     doc.recompute()
     return doc, parts
 

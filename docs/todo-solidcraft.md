@@ -101,6 +101,23 @@ python3 examples/servo-box/build_solidcraft.py     # 5 件 + 门 2 + 朝向
 `build.py` 的舵机仓放在 `z=3`，新耳座落在 `z≈22.7~25.6`，重跑时顺带看过：
 和 PCB 腔（`z=36~50`）、仓口都不打架。
 
+## 示例里的装配干涉（只做了 FreeCAD 侧）
+
+`examples/servo-box/build.py::servo_mock()` 按 `hardware/servo/mg90s.json` 把舵机
+做成实体（机身 + 两只耳含开口槽 + 出轴），`run()` 多算一对 `("servo","base")`。
+改回旧的"整机宽耳朵"试过：干涉 138.65 mm³；现在 0.00 mm³。这一对是"耳朵画错"
+最直接的探针。
+
+还没做：`build_solidcraft.py` 里没有对应实现（会把 `Gate2` 的干涉对补齐），
+补的时候别再写第二份 mock——把 `servo_mock` 提到 `primitives` 里两边共用。
+
+## 装配路径判据（`insertion_clearance`）目前只有 FreeCAD 侧
+
+G9 的扫掠干涉在 `lib/fc3d/gates.py::insertion_clearance` 里实现（0.5 mm 步长，
+示例 1.4 s/件）。SolidCraft 侧还没写：`analysis.py` 只有两两干涉，扫掠要么循环
+调 `interference`（每次一次 CLI eval，太慢），要么走 `backend.run` 的脚本循环。
+补之前 **`gate2-solidcraft.json` 里不会有 `insertion` 段**，别把它当成"通过"。
+
 ## 限制
 
 - `pcb_standoffs` / `servo_bay` 只支持 ±Z 法向，与 fc3d 相同；
