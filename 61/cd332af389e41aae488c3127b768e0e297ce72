@@ -1,0 +1,65 @@
+examples/servo-box/build.py
+  s_46fda2c4b9e2cf::t_ca710da358af69 163,166-170,188
+  s_46fda2c4b9e2cf::t_3ce130605a79d3 1-4
+  s_46fda2c4b9e2cf::t_032c1acb1fa389 32
+  s_46fda2c4b9e2cf::t_8fb6b4e64ee295 201
+  s_46fda2c4b9e2cf::t_6501b81c46cd7a 164,171,183
+  s_46fda2c4b9e2cf::t_438e2b24d3885a 172-178
+  s_46fda2c4b9e2cf::t_e8114abead7b9b 180
+  s_46fda2c4b9e2cf::t_6534edf45453a8 110-147
+  s_46fda2c4b9e2cf::t_8d4d54fb22bd79 199-200,202-218
+lib/fc3d/primitives.py
+  s_46fda2c4b9e2cf::t_78324777b80663 283-284,287-290,294-295
+docs/todo-solidcraft.md
+  s_46fda2c4b9e2cf::t_dbffe4334f7c7a 114-120
+  s_46fda2c4b9e2cf::t_7a1cfa065a4925 104-113
+tests/solidcraft/test_primitives.py
+  s_46fda2c4b9e2cf::t_82301b77fce845 72-73,76,80-92,94-96
+prompts/gate2-interface-geometry.md
+  s_46fda2c4b9e2cf::t_8a1b13234250b9 50
+  s_46fda2c4b9e2cf::t_4e5520cbd09ad3 41
+docs/decisions.md
+  s_46fda2c4b9e2cf::t_30d2d6f028e2e0 104-124
+lib/solidcraft/primitives.py
+  s_46fda2c4b9e2cf::t_3e303cbac22aa5 306-307,310-313,317-318
+lib/fc3d/gates.py
+  s_46fda2c4b9e2cf::t_934cf4b947d34e 96
+  s_46fda2c4b9e2cf::t_71c621cf0b597f 114,141-148,151-152
+  s_46fda2c4b9e2cf::t_6231aaccb3b8bc 115-117,120,123-124,150
+  s_46fda2c4b9e2cf::t_2e837b787ade5f 89-95,97-112
+  s_46fda2c4b9e2cf::t_0c3a82f54286c9 14-15
+lib/core/gate2.py
+  s_46fda2c4b9e2cf::t_0faf0253dfdfc4 11
+  s_46fda2c4b9e2cf::t_104a7b52690afb 22-23
+  s_46fda2c4b9e2cf::t_136bb1f532cc77 57-66
+docs/checks.md
+  s_46fda2c4b9e2cf::t_b324a85abe2f3b 18,27-30
+  s_46fda2c4b9e2cf::t_7c6de69c7f88a2 74-75
+  s_46fda2c4b9e2cf::t_bb64be9e530987 31
+tests/test_checks.py
+  s_46fda2c4b9e2cf::t_094d3ec790822c 123-139
+rules/20-parting-print.md
+  s_46fda2c4b9e2cf::t_2f73b18c9c975e 29-34,41-42
+tests/fc3d/check_primitives.py
+  s_46fda2c4b9e2cf::t_35c57e426ff5e3 92-94
+  s_46fda2c4b9e2cf::t_45a932e2883aa9 85-88,91,95-108
+  s_46fda2c4b9e2cf::t_1de4ab51972cae 89-90
+examples/servo-box/gate2.json
+  s_46fda2c4b9e2cf::t_cc1c9442cf596d 10,103-110,114-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.16",
+  "base_commit_sha": "61cd332af389e41aae488c3127b768e0e297ce72",
+  "prompts": {},
+  "sessions": {
+    "s_46fda2c4b9e2cf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dacb2fd9affe5VyoU3pJKbVRO6",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "peng.wang09 <pegn.wang09@msxf.com>"
+    }
+  }
+}
