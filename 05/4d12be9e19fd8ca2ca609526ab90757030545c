@@ -1,0 +1,144 @@
+.gitignore
+  h_6a23d0aff4e58b 1-7
+AGENTS.md
+  h_6a23d0aff4e58b 1-80
+LICENSE
+  h_6a23d0aff4e58b 1-201
+README.md
+  h_6a23d0aff4e58b 1-73
+constants/fasteners.json
+  h_6a23d0aff4e58b 1-104
+constants/materials.json
+  h_6a23d0aff4e58b 1-39
+constants/printer.json
+  h_6a23d0aff4e58b 1-21
+constants/tolerances.json
+  h_6a23d0aff4e58b 1-27
+docs/checks.md
+  h_6a23d0aff4e58b 1-61
+docs/decisions.md
+  h_6a23d0aff4e58b 1-80
+docs/interface-schema.md
+  h_6a23d0aff4e58b 1-60
+docs/todo-solidcraft.md
+  h_6a23d0aff4e58b 1-98
+examples/servo-box/build.py
+  h_6a23d0aff4e58b 1-149
+examples/servo-box/build_solidcraft.py
+  h_6a23d0aff4e58b 1-134
+examples/servo-box/gate2-solidcraft.json
+  h_6a23d0aff4e58b 1-205
+examples/servo-box/gate2.json
+  h_6a23d0aff4e58b 1-205
+examples/servo-box/project.json
+  h_6a23d0aff4e58b 1-205
+examples/servo-box/report.md
+  h_6a23d0aff4e58b 1-190
+hardware/_schema.json
+  h_6a23d0aff4e58b 1-37
+hardware/magnet/d10x3.json
+  h_6a23d0aff4e58b 1-17
+hardware/magnet/d8x3.json
+  h_6a23d0aff4e58b 1-17
+hardware/measurements/_TEMPLATE.md
+  h_6a23d0aff4e58b 1-53
+hardware/motor/28byj-48.json
+  h_6a23d0aff4e58b 1-21
+hardware/motor/nema17.json
+  h_6a23d0aff4e58b 1-24
+hardware/pcb/esp32-cam.json
+  h_6a23d0aff4e58b 1-28
+hardware/pcb/esp32-s3-devkitc-1.json
+  h_6a23d0aff4e58b 1-31
+hardware/servo/mg90s.json
+  h_6a23d0aff4e58b 1-39
+hardware/servo/mg996r.json
+  h_6a23d0aff4e58b 1-37
+lib/core/__init__.py
+  h_6a23d0aff4e58b 1
+lib/core/checks.py
+  h_6a23d0aff4e58b 1-382
+lib/core/cli.py
+  h_6a23d0aff4e58b 1-110
+lib/core/decide.py
+  h_6a23d0aff4e58b 1-96
+lib/core/gate2.py
+  h_6a23d0aff4e58b 1-62
+lib/core/parting.py
+  h_6a23d0aff4e58b 1-49
+lib/core/report.py
+  h_6a23d0aff4e58b 1-134
+lib/core/schema.py
+  h_6a23d0aff4e58b 1-363
+lib/fc3d/__init__.py
+  h_6a23d0aff4e58b 1
+lib/fc3d/gates.py
+  h_6a23d0aff4e58b 1-105
+lib/fc3d/geom.py
+  h_6a23d0aff4e58b 1-122
+lib/fc3d/primitives.py
+  h_6a23d0aff4e58b 1-298
+lib/solidcraft/__init__.py
+  h_6a23d0aff4e58b 1-43
+lib/solidcraft/analysis.py
+  h_6a23d0aff4e58b 1-418
+lib/solidcraft/backend.py
+  h_6a23d0aff4e58b 1-196
+lib/solidcraft/gates.py
+  h_6a23d0aff4e58b 1-45
+lib/solidcraft/geom.py
+  h_6a23d0aff4e58b 1-398
+lib/solidcraft/primitives.py
+  h_6a23d0aff4e58b 1-332
+prompts/export.md
+  h_6a23d0aff4e58b 1-43
+prompts/gate1-interface-plan.md
+  h_6a23d0aff4e58b 1-36
+prompts/gate2-interface-geometry.md
+  h_6a23d0aff4e58b 1-51
+prompts/parting.md
+  h_6a23d0aff4e58b 1-35
+prompts/stage0.md
+  h_6a23d0aff4e58b 1-22
+rules/00-flow.md
+  h_6a23d0aff4e58b 1-67
+rules/10-connection.md
+  h_6a23d0aff4e58b 1-96
+rules/20-parting-print.md
+  h_6a23d0aff4e58b 1-52
+rules/30-strength.md
+  h_6a23d0aff4e58b 1-64
+rules/40-tolerances.md
+  h_6a23d0aff4e58b 1-42
+skills/add-component/SKILL.md
+  h_6a23d0aff4e58b 1-95
+skills/interface-plan/SKILL.md
+  h_6a23d0aff4e58b 1-55
+tests/fc3d/check_primitives.py
+  h_6a23d0aff4e58b 1-76
+tests/solidcraft/conftest.py
+  h_6a23d0aff4e58b 1-9
+tests/solidcraft/test_geometry.py
+  h_6a23d0aff4e58b 1-127
+tests/solidcraft/test_primitives.py
+  h_6a23d0aff4e58b 1-75
+tests/test_checks.py
+  h_6a23d0aff4e58b 1-67
+tests/test_decide_cases.py
+  h_6a23d0aff4e58b 1-76
+tests/test_project.py
+  h_6a23d0aff4e58b 1-43
+tests/test_reject_cases.py
+  h_6a23d0aff4e58b 1-99
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.16",
+  "base_commit_sha": "054d12be9e19fd8ca2ca609526ab90757030545c",
+  "prompts": {},
+  "humans": {
+    "h_6a23d0aff4e58b": {
+      "author": "peng.wang09 <pegn.wang09@msxf.com>"
+    }
+  }
+}
