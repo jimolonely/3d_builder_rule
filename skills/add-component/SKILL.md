@@ -23,10 +23,12 @@ description: 向 3d-builder 硬件库增加一个采购件（PCB/舵机/电机/�
 | 字段 | 问法 |
 |---|---|
 | `body.l/w/h` | 机身长、宽、高（不含耳、不含轴） |
-| `ears.z` | 耳面离机身底面的高度 |
+| `ears.z` | 耳**下**表面离机身底面的高度（装机时落在支架上的那个面）；顺带问清耳朵靠哪一端 |
+| `ears.w` | 耳宽（垂直于长边、居中）；**不许拿整机宽顶替**，SG90 只有 6.3 |
 | `ears.thickness` | 耳厚 |
 | `ears.holes[].pos` | 两个耳孔中心相对机身底面中心的 x（左右各一个）；y 通常 0 |
-| `ears.holes[].dia` | 耳孔径 |
+| `ears.holes[].dia` | 耳孔径（开口槽填槽宽） |
+| `ears.hole_type` | `hole` 封闭孔 / `slot_open` 外侧开口可滑入的槽；开口槽再加 `slot_depth`（槽心到耳端面） |
 | `shaft.center` | 出轴中心相对机身底面中心的 x/y |
 | `shaft.dia` / `height_above_body` | 轴径、轴伸出高度 |
 | `wire.exit` / `dia` | 出线从哪一侧、线径 |

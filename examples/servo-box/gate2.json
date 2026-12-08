@@ -7,9 +7,9 @@
         55.3
       ],
       "solids": 1,
-      "volume_cm3": 342.46,
+      "volume_cm3": 342.47,
       "thin_faces": [],
-      "overhang_mm2": 619.34,
+      "overhang_mm2": 569.46,
       "best_rotation": [
         "Vector (1.0, 0.0, 0.0)",
         0,
@@ -96,16 +96,16 @@
   "issues": [],
   "pass": true,
   "warnings": [
-    "base: 最优朝向仍有 619.34 mm² 悬垂；必须给倒角/翻转/拆件方案，不许默认上支撑"
+    "base: 最优朝向仍有 569.46 mm² 悬垂；必须给倒角/翻转/拆件方案，不许默认上支撑"
   ],
   "orientation": {
     "base": {
       "score": [
-        619.34,
+        569.46,
         -8320.0,
         55.3
       ],
-      "overhang_mm2": 619.34,
+      "overhang_mm2": 569.46,
       "bed_mm2": 8320.0,
       "height_mm": 55.3,
       "rotation": [

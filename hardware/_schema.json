@@ -10,7 +10,7 @@
     "servo": {
       "required": ["body", "ears", "shaft", "wire", "mass_g"],
       "mount_types": ["ear_hole"],
-      "note": "ears.holes 必须是绝对坐标；shaft.center 必须相对机身，不许默认居中"
+      "note": "ears.holes 必须是绝对坐标；ears.z = 耳下表面距机身底面；ears.w = 耳宽（居中，不许用整机宽）；hole_type=slot_open 时要给 slot_depth；shaft.center 必须相对机身，不许默认居中"
     },
     "motor": {
       "required": ["flange", "boss", "shaft", "mass_g"],

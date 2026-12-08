@@ -113,10 +113,24 @@ def validate_hardware(hw: dict) -> list[str]:
         holes = ears.get("holes") or []
         if len(holes) < 2:
             issues.append("舵机必须给出至少 2 个耳孔的绝对坐标")
+        if not isinstance(ears.get("w"), (int, float)) or ears.get("w", 0) <= 0:
+            issues.append("缺少 ears.w（耳宽，Y 向居中；不许用整机宽顶替）")
+        if not isinstance(ears.get("thickness"), (int, float)):
+            issues.append("缺少 ears.thickness（耳厚）")
+        if not isinstance(ears.get("z"), (int, float)):
+            issues.append("缺少 ears.z（耳下表面距机身底面的高度）")
+        hole_type = ears.get("hole_type", "hole")
+        if hole_type not in ("hole", "slot_open"):
+            issues.append(f"ears.hole_type 必须是 hole 或 slot_open，实为 {hole_type!r}")
         for hole in holes:
             pos = hole.get("pos") or []
             if len(pos) != 3 or not all(isinstance(v, (int, float)) for v in pos):
                 issues.append(f"耳孔 {hole.get('id')} 的 pos 必须是 [x,y,z]")
+            if not isinstance(hole.get("dia"), (int, float)):
+                issues.append(f"耳孔 {hole.get('id')} 缺少 dia（开口槽填槽宽）")
+            if hole_type == "slot_open" and not isinstance(
+                    hole.get("slot_depth"), (int, float)):
+                issues.append(f"开口槽 {hole.get('id')} 缺少 slot_depth（槽心到耳端）")
         shaft = hw.get("shaft") or {}
         if "center" not in shaft:
             issues.append("缺少 shaft.center（轴心相对机身，不许默认居中）")

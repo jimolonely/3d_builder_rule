@@ -9,6 +9,7 @@ from lib.core.checks import (
     insert_hole,
     load_class,
     magnet_pull_n,
+    servo_ear_checks,
     snap_min_length,
     snap_strain,
     tool_clearance,
@@ -54,6 +55,53 @@ def test_hardware_library_loads_and_validates():
     hw = load_hardware("servo.mg90s")
     assert validate_hardware(hw) == []
     assert hw["ears"]["holes"][0]["pos"][0] < 0 < hw["ears"]["holes"][1]["pos"][0]
+
+
+def test_mg90s_ears_are_tabs_not_full_width():
+    hw = load_hardware("servo.mg90s")
+    ears = hw["ears"]
+    assert ears["w"] < hw["body"]["w"]      # 别退化成整机宽
+    assert ears["w"] == pytest.approx(6.3)
+    assert ears["w"] <= hw["body"]["w"] - 3.0
+    # 开口槽：槽心离耳端 2.3，耳单侧伸出 4.9
+    assert ears["hole_type"] == "slot_open"
+    for hole in ears["holes"]:
+        assert hole["slot_depth"] == pytest.approx(2.3)
+        assert abs(hole["pos"][0]) + hole["slot_depth"] == pytest.approx(
+            hw["envelope"]["l"] / 2)
+    # 耳朵靠出轴面，不是靠底面
+    assert ears["z"] > hw["body"]["h"] / 2
+    assert ears["z"] + ears["thickness"] == pytest.approx(hw["body"]["h"])
+
+
+def test_ear_checks_flag_wide_ear_and_hole_outside_tab():
+    hw = load_hardware("servo.mg90s")
+    assert [c["id"] for c in servo_ear_checks(hw) if not c["pass"]] == []
+
+    wide = load_hardware("servo.mg90s")
+    wide["ears"]["w"] = wide["body"]["w"] + 2.0        # 耳画到机身外
+    failed = {c["id"] for c in servo_ear_checks(wide) if not c["pass"]}
+    assert "servo_ear_width_fits" in failed
+
+    buried = load_hardware("servo.mg90s")
+    buried["ears"]["hole_type"] = "hole"               # 封闭孔，槽不再校验
+    buried["ears"]["holes"][0]["pos"][0] = 11.0        # 孔心落到机身上
+    failed = {c["id"] for c in servo_ear_checks(buried) if not c["pass"]}
+    assert "servo_ear_hole_outside:ear_neg" in failed
+
+
+def test_open_slot_must_reach_ear_end():
+    hw = load_hardware("servo.mg90s")
+    hw["ears"]["holes"][0]["slot_depth"] = 1.0         # 槽没开到耳端
+    failed = {c["id"] for c in servo_ear_checks(hw) if not c["pass"]}
+    assert "servo_ear_slot_not_open:ear_neg" in failed
+
+
+def test_ear_z_outside_body_is_refused():
+    hw = load_hardware("servo.mg90s")
+    hw["ears"]["z"] = hw["body"]["h"] - 1.0            # 耳顶穿出机身
+    failed = {c["id"] for c in servo_ear_checks(hw) if not c["pass"]}
+    assert "servo_ear_z_inside" in failed
 
 
 def test_unknown_hardware_is_refused():

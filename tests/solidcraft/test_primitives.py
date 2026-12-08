@@ -69,6 +69,28 @@ def test_servo_bay_uses_absolute_ear_holes():
     assert f.failed() == []
 
 
+def test_servo_bay_ears_are_narrow_tabs_not_full_width():
+    servo = load_hardware("servo.mg90s")
+    f = P.servo_bay(servo, (0, 0, 0))
+    ears = servo["ears"]
+    assert f.meta["ear_w"] == ears["w"]          # 不是整机宽
+    assert f.meta["ear_z"] == ears["z"]
+    assert f.meta["hole_type"] == "slot_open"
+    assert len(f.cut) == 1 + 2 + 1 + 1           # 机身腔 + 两个耳座 + 轴槽 + 出线缺口
+    # 耳座刀位：宽 = 耳宽 + 间隙，高 = 耳厚 + 间隙，贴耳下表面
+    tab = f.cut[1]
+    assert tab.width == ears["w"] + 0.4
+    assert tab.height == ears["thickness"] + 0.4
+    assert tab.center[2] - tab.height / 2 == ears["z"] - 0.4
+
+
+def test_servo_bay_rejects_impossible_ear_data():
+    servo = load_hardware("servo.mg90s")
+    servo["ears"]["w"] = servo["body"]["w"] + 2.0
+    f = P.servo_bay(servo, (0, 0, 0))
+    assert "servo_ear_width_fits" in {c["id"] for c in f.failed()}
+
+
 def test_pcb_without_holes_needs_clamp():
     f = P.pcb_standoffs({"id": "x", "has_holes": False}, (0, 0, 0))
     assert f.meta["mode"] == "clamp_needed"

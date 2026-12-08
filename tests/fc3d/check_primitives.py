@@ -70,6 +70,10 @@ from core.schema import load_hardware
 servo = load_hardware("servo.mg90s")
 bay = P.servo_bay(servo, (0, 0, 0))
 expect("servo bay ears from library", len(bay.meta["ear_holes"]) == 2)
+expect("servo bay ear width from library", near(bay.meta["ear_w"], 6.3))
+expect("servo bay ears near shaft face",
+       near(bay.meta["ear_z"], servo["ears"]["z"]))
+expect("servo bay slot_open", bay.meta["hole_type"] == "slot_open")
 expect("servo bay checks", bay.failed() == [])
 
 print("")

@@ -83,6 +83,23 @@ python3 examples/servo-box/build_solidcraft.py     # 5 件 + 门 2 + 朝向
 
 回归：`tests/solidcraft/`（无 `solidcraft-cli` 时整组 skip，不冒充通过）。
 
+## 待重跑（改过舵机耳座之后）
+
+`hardware/servo/mg90s.json` 的耳朵改成「靠出轴面 + 6.3 宽 + R1.05 开口槽」后，
+`servo_bay` 的耳座刀位变了（整机宽 → 6.3，仓底 → `z≈20`），门 2 必须重跑，
+不许沿用旧数：
+
+- ✅ `examples/servo-box/gate2.json`：已在 FreeCAD 里重跑（`gate2()` PASS，
+  无细条面）。base 体积 342.46→342.47 cm³；悬垂 619.34→569.46 mm²——旧的
+  整宽耳座在仓底多出来 49.88 mm² 水平顶面，现在没了。
+- ⏳ `examples/servo-box/gate2-solidcraft.json`：本机 `solidcraft-cli` 的
+  AppImage 起不来（`GLIBC_2.32/2.33/2.34 not found`），`tests/solidcraft/
+  test_geometry.py` 整组因此变红（改耳座前就是红的）。上面「验证」表里的
+  411.73 cm³ / 619.34 vs 550.22 是**旧耳座**的对照结果，重跑后要换。
+
+`build.py` 的舵机仓放在 `z=3`，新耳座落在 `z≈22.7~25.6`，重跑时顺带看过：
+和 PCB 腔（`z=36~50`）、仓口都不打架。
+
 ## 限制
 
 - `pcb_standoffs` / `servo_bay` 只支持 ±Z 法向，与 fc3d 相同；

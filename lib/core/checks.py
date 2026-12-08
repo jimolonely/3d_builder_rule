@@ -94,6 +94,66 @@ def tool_clearance(shaft_radius: float) -> float:
     return shaft_radius + TOL["assembly"]["tool_clearance_mm"]
 
 
+def servo_ear_checks(servo: dict) -> list[dict]:
+    """舵机耳座/耳孔自检。两个 CAD 适配器共用这一份，别各写一遍。
+
+    语义（与 `hardware/measurements/_TEMPLATE.md` 对齐）：
+    - `ears.z` = 耳**下**表面距机身底面的高度（装机时落在支架上的那个面）；
+    - `ears.w` = 耳宽（Y 向、居中），必填——缺了适配器只能退回整机宽，那是错的；
+    - `ears.hole_type` = `hole`（封闭孔）或 `slot_open`（外侧开口、可从侧面滑入的槽），
+      槽宽 = `holes[].dia`，`holes[].slot_depth` = 槽心到耳端面的距离。
+
+    返回与 `geom.check` 同结构的 dict 列表。
+    """
+    body = servo.get("body") or {}
+    env = servo.get("envelope") or {}
+    ears = servo.get("ears") or {}
+    holes = ears.get("holes") or []
+    w = ears.get("w")
+    t = ears.get("thickness")
+    z = ears.get("z")
+    slot = str(ears.get("hole_type", "hole")) == "slot_open"
+    body_w = body.get("w") or 0
+    body_l = body.get("l") or 0
+    env_l = env.get("l") or 0
+    ok_w = isinstance(w, (int, float)) and w > 0
+    out: list[dict] = []
+
+    def add(id_, req, actual, ok, note=""):
+        out.append({"id": id_, "requirement": req, "actual": actual,
+                    "pass": bool(ok), "note": note})
+
+    add("servo_ear_missing", ">= 2 耳孔", len(holes), len(holes) >= 2)
+    add("servo_ear_width_declared", "ears.w 必须是正数", w, ok_w,
+        "耳宽缺省时只能用整机宽 → 耳座做到整机宽，耳孔会悬在空处")
+    if ok_w and body_w:
+        add("servo_ear_width_fits", f"耳宽 <= 机身宽 {body_w}", w,
+            w <= body_w + 1e-6,
+            "耳是机身侧面伸出的台，比机身宽就画进了空处；更窄是正常的（SG90 只有 6.3）")
+    if isinstance(z, (int, float)) and isinstance(t, (int, float)) and body.get("h"):
+        add("servo_ear_z_inside", f"0 <= z 且 z+耳厚 <= 机身 {body['h']}",
+            [z, round(z + t, 3)], 0 <= z and z + t <= body["h"] + 1e-6,
+            "z 是耳下表面；耳跑出机身高度 = 装不进/顶到仓口")
+    for hole in holes:
+        pos = hole.get("pos") or [0, 0, 0]
+        dia = hole.get("dia") or 0
+        x, y = pos[0], pos[1]
+        in_tab = (ok_w and abs(y) + dia / 2 <= w / 2 + 1e-6
+                  and abs(x) <= env_l / 2 + 1e-6
+                  and abs(x) >= body_l / 2 - 1e-6)
+        add(f"servo_ear_hole_outside:{hole.get('id')}",
+            "耳孔必须在耳朵上（机身端 <= |x| <= 耳端，|y|+d/2 <= 耳宽/2）",
+            [x, y, dia], in_tab,
+            "孔心落到机身或耳外 = 打印件压不住耳")
+        if slot:
+            depth = hole.get("slot_depth") or 0
+            add(f"servo_ear_slot_not_open:{hole.get('id')}",
+                "开口槽：槽深 > d/2 且槽通到耳端", [dia, depth],
+                depth > dia / 2 and abs(x) + depth >= env_l / 2 - 1e-6,
+                "槽没开到耳端就不是滑入槽，螺钉进不去")
+    return out
+
+
 def _num(ctx: dict, key: str, vetoes: list[Veto], default=None):
     if key not in ctx or ctx[key] is None:
         if default is not None:

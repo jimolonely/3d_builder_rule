@@ -269,7 +269,13 @@ def pcb_standoffs(pcb: dict, origin, axis="+Z", standoff_h=5.0,
 # 9 ------------------------------------------------------------------
 def servo_bay(servo: dict, origin, axis="+Z", wall=2.0, clearance=0.4,
               ledge=True) -> Feature:
-    """按硬件库真实外形建舵机仓：机身腔 + 耳座 + 耳孔 + 出轴槽 + 出线缺口。"""
+    """按硬件库真实外形建舵机仓：机身腔 + 耳座（含开口槽） + 出轴槽 + 出线缺口。
+
+    耳座只做到"让位"：耳宽 `ears.w`、耳长 `(env.l-body.l)/2`、耳厚
+    `ears.thickness`、耳下表面高度 `ears.z` 全部来自硬件库。螺钉孔不在这里挖——
+    自攻底孔 / 热熔螺母 / 过孔取决于接口方案（`IF-02`），由接口层按
+    `meta["ear_holes"]` 落位，免得原语瞎猜一个孔径和深度。
+    """
     ax = vec(axis)
     if abs(ax[2]) < 0.99:
         raise ValueError("servo_bay 只支持 ±Z 法向")
@@ -286,20 +292,17 @@ def servo_bay(servo: dict, origin, axis="+Z", wall=2.0, clearance=0.4,
         (o[0] - (body["l"] + clearance) / 2,
          o[1] - (body["w"] + clearance) / 2, o[2] - 0.5)))
 
+    ear_w = ears.get("w") or env["w"]
+    ear_z = ears["z"]
     if ledge:
-        ear_d = ears["thickness"] + clearance
+        ear_t = ears["thickness"] + clearance
         ear_l = (env["l"] - body["l"]) / 2 + clearance
+        z0 = o[2] + ear_z - clearance              # 耳下表面 − 间隙
         for sgn in (-1, 1):
             x = o[0] + sgn * ((body["l"] + env["l"]) / 4)
             f.cut.append(oriented_box_from_origin(
-                ear_l, env["w"] + clearance, ear_d,
-                (x - ear_l / 2, o[1] - (env["w"] + clearance) / 2,
-                 o[2] + ears["z"] - ear_d)))
-        for hole in ears["holes"]:
-            hp = hole["pos"]
-            f.cut.append(Cylinder(hole["dia"], ear_d + 1.0,
-                                  (o[0] + hp[0], o[1] + hp[1], o[2] - 0.2),
-                                  "+Z"))
+                ear_l, ear_w + clearance, ear_t,
+                (x - ear_l / 2, o[1] - (ear_w + clearance) / 2, z0)))
 
     sc = shaft["center"]
     f.cut.append(Cylinder(shaft["dia"] + 1.0,
@@ -315,10 +318,11 @@ def servo_bay(servo: dict, origin, axis="+Z", wall=2.0, clearance=0.4,
 
     f.meta = {"servo": servo["id"],
               "ear_holes": [h["pos"] for h in ears["holes"]],
+              "ear_w": ear_w, "ear_z": ear_z,
+              "hole_type": ears.get("hole_type", "hole"),
               "shaft_center": sc, "body": body}
     f.checks = [
-        check("servo_ear_missing", ">= 2 耳孔", len(ears["holes"]),
-              len(ears["holes"]) >= 2),
+        *checks.servo_ear_checks(servo),
         check("servo_wall_thin", ">= 1.6", wall, wall >= 1.6),
         check("servo_wire_notch", f">= {wire['notch_min']}", wx,
               wx >= wire["notch_min"]),
