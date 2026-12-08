@@ -1,0 +1,21 @@
+{
+  "machine": {
+    "name": "FDM 240-class",
+    "raw_volume_mm": [250, 250, 250],
+    "design_envelope_mm": [240, 240, 240],
+    "bed_mm": [250, 250],
+    "note": "打印机本体 250³；设计上限留 10 mm 余量，底面积不再额外扣 brim"
+  },
+  "process": {
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "min_wall_mm": 1.6,
+    "load_wall_mm": 2.4,
+    "min_feature_mm": 0.8,
+    "min_slot_mm": 0.6,
+    "min_hole_mm": 2.0,
+    "max_overhang_deg": 45,
+    "max_bridge_mm": 15,
+    "hole_compensation_mm": 0.15
+  }
+}

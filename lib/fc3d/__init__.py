@@ -1,0 +1,1 @@
+"""3d-builder 的 FreeCAD 适配层。只在 FreeCAD 解释器里 import。"""

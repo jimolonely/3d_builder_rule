@@ -1,0 +1,37 @@
+{
+  "$comment": "硬件库条目结构。class 决定必填字段；lib/core/schema.py::validate_hardware 会逐条检查。",
+  "required_common": ["id", "class", "name", "trust", "source", "frame", "envelope"],
+  "classes": {
+    "pcb": {
+      "required": ["thickness", "has_holes", "component_max_h"],
+      "mount_types": ["through_hole", "castellated", "none"],
+      "note": "has_holes=false 时必须写 clamp 或 press 安装方式"
+    },
+    "servo": {
+      "required": ["body", "ears", "shaft", "wire", "mass_g"],
+      "mount_types": ["ear_hole"],
+      "note": "ears.holes 必须是绝对坐标；shaft.center 必须相对机身，不许默认居中"
+    },
+    "motor": {
+      "required": ["flange", "boss", "shaft", "mass_g"],
+      "mount_types": ["flange_hole"],
+      "note": "boss 决定电机座让位孔"
+    },
+    "magnet": {
+      "required": ["d", "t", "grade", "pull_n"],
+      "mount_types": ["pocket"],
+      "note": "pull_n 标 typical 时门 2 只能条件通过"
+    },
+    "fastener": {
+      "required": ["spec"],
+      "mount_types": ["through_hole", "thread", "self_tap"],
+      "note": "尺寸以 constants/fasteners.json 为准，本条只做引用"
+    },
+    "sensor": {
+      "required": ["body", "connector", "mounts"],
+      "mount_types": ["through_hole", "clamp", "press"],
+      "note": ""
+    }
+  },
+  "trust": ["verified", "typical", "placeholder"]
+}

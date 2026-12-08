@@ -1,0 +1,24 @@
+{
+  "id": "motor.nema17",
+  "class": "motor",
+  "name": "NEMA17 42 步进电机",
+  "trust": "typical",
+  "source": "标准 NEMA17 接口；螺纹孔/通孔差异必须实测",
+  "frame": { "origin": "法兰背面中心", "z": "沿出轴方向", "x": "出线侧", "note": "装入方向 = -Z" },
+  "envelope": { "l": 42.3, "w": 42.3, "h": 48.0 },
+  "flange": {
+    "l": 42.3, "w": 42.3, "thickness": 5.0,
+    "holes": [
+      { "id": "f1", "pos": [-15.5, -15.5, 0], "axis": [0, 0, 1], "dia": 3.4, "fastener": "M3" },
+      { "id": "f2", "pos": [15.5, -15.5, 0], "axis": [0, 0, 1], "dia": 3.4, "fastener": "M3" },
+      { "id": "f3", "pos": [15.5, 15.5, 0], "axis": [0, 0, 1], "dia": 3.4, "fastener": "M3" },
+      { "id": "f4", "pos": [-15.5, 15.5, 0], "axis": [0, 0, 1], "dia": 3.4, "fastener": "M3" }
+    ]
+  },
+  "boss": { "dia": 22.0, "height": 2.0 },
+  "shaft": { "dia": 5.0, "length": 24.0, "flat": true },
+  "wire": { "exit": "+X", "dia": 6.0, "notch_min": 10.0 },
+  "mass_g": 280.0,
+  "torque_nm": 0.4,
+  "keepouts": [{ "id": "shaft_sweep", "type": "cylinder", "pos": [0, 0, 0], "axis": [0, 0, 1], "dia": 40, "len": 26 }]
+}

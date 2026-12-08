@@ -1,0 +1,205 @@
+{
+  "parts": {
+    "base": {
+      "size": [
+        104.0,
+        80.0,
+        55.3
+      ],
+      "solids": 1,
+      "volume_cm3": 342.47,
+      "thin_faces": [],
+      "overhang_mm2": 550.22,
+      "best_rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        0,
+        0
+      ]
+    },
+    "lid": {
+      "size": [
+        100.0,
+        80.0,
+        8.0
+      ],
+      "solids": 1,
+      "volume_cm3": 62.42,
+      "thin_faces": [],
+      "overhang_mm2": 0.0,
+      "best_rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        180,
+        0
+      ]
+    },
+    "side_cover": {
+      "size": [
+        4.0,
+        24.0,
+        30.0
+      ],
+      "solids": 1,
+      "volume_cm3": 2.81,
+      "thin_faces": [],
+      "overhang_mm2": 0.0,
+      "best_rotation": [
+        "Vector (0.0, 1.0, 0.0)",
+        90,
+        0
+      ]
+    },
+    "arm": {
+      "size": [
+        50.0,
+        12.0,
+        6.0
+      ],
+      "solids": 1,
+      "volume_cm3": 3.52,
+      "thin_faces": [],
+      "overhang_mm2": 0.0,
+      "best_rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        0,
+        0
+      ]
+    },
+    "cable_clip": {
+      "size": [
+        20.0,
+        22.0,
+        2.6
+      ],
+      "solids": 1,
+      "volume_cm3": 0.51,
+      "thin_faces": [],
+      "overhang_mm2": 6.0,
+      "best_rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        90,
+        0
+      ]
+    }
+  },
+  "interference": [
+    {
+      "a": "base",
+      "b": "lid",
+      "volume_mm3": 0.0
+    },
+    {
+      "a": "base",
+      "b": "side_cover",
+      "volume_mm3": 0.0
+    }
+  ],
+  "issues": [],
+  "pass": true,
+  "warnings": [
+    "base: 最优朝向仍有 550.22 mm² 悬垂；必须给倒角/翻转/拆件方案，不许默认上支撑"
+  ],
+  "orientation": {
+    "base": {
+      "score": [
+        550.22,
+        -8320.0,
+        55.3
+      ],
+      "overhang_mm2": 550.22,
+      "bed_mm2": 8320.0,
+      "height_mm": 55.3,
+      "rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        0,
+        0
+      ]
+    },
+    "lid": {
+      "score": [
+        0.0,
+        -8000.0,
+        8.0
+      ],
+      "overhang_mm2": 0.0,
+      "bed_mm2": 8000.0,
+      "height_mm": 8.0,
+      "rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        180,
+        0
+      ]
+    },
+    "side_cover": {
+      "score": [
+        0.0,
+        -720.0,
+        4.0
+      ],
+      "overhang_mm2": 0.0,
+      "bed_mm2": 720.0,
+      "height_mm": 4.0,
+      "rotation": [
+        "Vector (0.0, 1.0, 0.0)",
+        90,
+        0
+      ]
+    },
+    "arm": {
+      "score": [
+        0.0,
+        -600.0,
+        6.0
+      ],
+      "overhang_mm2": 0.0,
+      "bed_mm2": 600.0,
+      "height_mm": 6.0,
+      "rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        0,
+        0
+      ]
+    },
+    "cable_clip": {
+      "score": [
+        6.0,
+        -52.0,
+        22.0
+      ],
+      "overhang_mm2": 6.0,
+      "bed_mm2": 52.0,
+      "height_mm": 22.0,
+      "rotation": [
+        "Vector (1.0, 0.0, 0.0)",
+        90,
+        0
+      ]
+    }
+  },
+  "colors": {
+    "base": [
+      0.82,
+      0.83,
+      0.86
+    ],
+    "lid": [
+      0.35,
+      0.62,
+      0.85
+    ],
+    "side_cover": [
+      0.95,
+      0.62,
+      0.25
+    ],
+    "arm": [
+      0.3,
+      0.75,
+      0.55
+    ],
+    "cable_clip": [
+      0.8,
+      0.35,
+      0.45
+    ]
+  }
+}

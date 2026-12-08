@@ -1,0 +1,98 @@
+# SolidCraft 适配器
+
+**状态：已实现，本机 `solidcraft-cli` 实测。** 与 `lib/fc3d` 同一套原语参数、
+同一份 `constants/` / `hardware/`、同一个 `lib/core/gate2.py` 判据。
+
+## 为什么是适配器
+
+判据（`lib/core/checks.py`、`lib/core/gate2.py`）与几何无关：喂进去的是
+"孔位、壁厚、净空、咬合长度、包络、体积、干涉"。换 CAD 只需要把真实几何
+投影成同一份数据，不重写决策与校核。
+
+## 结构
+
+| 文件 | 职责 |
+|---|---|
+| `lib/solidcraft/geom.py` | 几何描述（圆柱/圆锥/有向盒/差集）、`Feature`、`Shape`（命令脚本） |
+| `lib/solidcraft/primitives.py` | 9 个原语，参数与 `lib/fc3d/primitives.py` 一致 |
+| `lib/solidcraft/backend.py` | 调 `solidcraft-cli`：`eval` / `run` / `save` / `export-snapshot` |
+| `lib/solidcraft/analysis.py` | 投影：包络、实体数、细条面、干涉、24 朝向 |
+| `lib/solidcraft/gates.py` | 门 2 入口，输出与 `lib/fc3d/gates.py::gate2` 相同 |
+| `lib/core/gate2.py` | 两个 CAD 共用的门 2 判据与提示语 |
+
+## 接口契约
+
+| 函数 | 输入 | 输出 |
+|---|---|---|
+| `project_part(shape)` | `Shape` | `{bbox, size, solids, volume_cm3, thin_faces}` |
+| `interference(a, b)` | 两个 `Shape` | 共同体积 `mm3`（真实布尔求交） |
+| `best_orientation(shape)` | `Shape` | `{overhang_mm2, bed_mm2, height_mm, rotation}` |
+| 原语 | 与 `lib/fc3d/primitives.py` 同参数 | `Feature`（add/cut/meta/checks） |
+
+`Shape` 是"只造一个 body 的 SolidCraft 命令脚本"，可拼接成装配，也可从已
+保存的设计加载：
+
+```python
+from solidcraft import primitives as P, gates
+from solidcraft.geom import Shape
+
+base = Shape.box(100, 80, 50, origin=(-50, -40, 0), body="base")
+base = P.servo_bay(servo, (-20, 0, 3)).apply(base)
+report = gates.gate2({"base": base})
+
+# 已有设计（body 名必填）
+s = Shape.from_design("part.sc", body="Part")
+```
+
+命令行：
+
+```bash
+python3 examples/servo-box/build_solidcraft.py     # 5 件 + 门 2 + 朝向
+```
+
+## 几何怎么落地
+
+- 圆柱/圆锥直接用 `solid.cylinder` / `solid.cone`（任意 base + axis）；
+- 任意朝向的盒体用 `solid.box` + `solid.move` 的四阶刚体矩阵；左手基会翻
+  x 轴变成右手基（盒体在该轴对称，几何不变）；
+- 环/框（磁铁凸环、止口、B 侧凹槽）先造外层再 `solid.combine cut`，最后
+  整体 join/cut 到零件，避免把"环形刀具"退化成实心刀；
+- 细条面：`export-snapshot` 的命名面三角形算面积，命名边算周长，`2A/P`；
+- 实体数：按焊接网格的面连通性分壳，再有符号体积只数外壳（内腔为负）；
+- 悬垂：`inspect.overhang.report`（内核自己的 B-rep 估计）；
+- 干涉：`solid.combine target=A tools=[B] operation=intersect`，空交集返回 0。
+
+## 验证
+
+`examples/servo-box` 的 SolidCraft 重建与 FreeCAD `gate2.json` 对照：
+
+| 项 | 结果 |
+|---|---|
+| 5 件包络 | 全部一致（0 位小数） |
+| 5 件体积 | 411.73 cm³ vs 411.72 cm³（最大偏差 0.003%） |
+| Solids / 细条面 | 全部 1 / 空，一致 |
+| 两对干涉 | 0 / 0 mm³，一致 |
+| 5 件最优朝向 | 旋转标签与贴床面积/高度全部一致 |
+| 门 2 判定 | PASS；issues 一致；悬垂警告同件同阈值 |
+
+悬垂面积是唯一不逐位一致的项：FreeCAD 的 `face.normalAt(0,0)` 对水平圆柱
+面按整面计入，SolidCraft 只计朝下半边（base：619.34 vs 550.22 mm²）。两者
+都远高于 100 mm² 阈值，判定与警告对象一致；这是内核面参数化的差异，不是
+阈值放宽。**跨内核比较体积/包络/干涉用 ±2%；悬垂只比较"是否超阈值"和最优
+朝向。**
+
+回归：`tests/solidcraft/`（无 `solidcraft-cli` 时整组 skip，不冒充通过）。
+
+## 限制
+
+- `pcb_standoffs` / `servo_bay` 只支持 ±Z 法向，与 fc3d 相同；
+- `Shape.from_design` 需要显式 body 名（一个设计可以有多件）；
+- `solidcraft-cli` 的曲面布尔偶发退回到平面精确算法；遇到失败要在脚本层
+  换成草图/拉伸刀具，不允许放宽判据；
+- 没有 MCP 也能跑（CLI headless）；MCP 只是另一种调用方式。
+
+## 不做
+
+- 不复制一份判据（门 2 在 `lib/core/gate2.py`）；
+- 不为 SolidCraft 单独维护硬件数据；
+- 不用"估算值"静默进几何：原语缺数据仍然报错/进待实测清单。
