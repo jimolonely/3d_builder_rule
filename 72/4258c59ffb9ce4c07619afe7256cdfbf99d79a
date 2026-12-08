@@ -1,0 +1,69 @@
+hardware/servo/mg90s.json
+  s_46fda2c4b9e2cf::t_430b50921d21d8 4,6,13-14,16,19
+  s_46fda2c4b9e2cf::t_df1cf45de6dc18 11,18,21-22,24,27,31,37
+tests/solidcraft/test_primitives.py
+  s_46fda2c4b9e2cf::t_6badb2b8610ce9 72,77,79-84
+  s_46fda2c4b9e2cf::t_7e5bf5cd72b2e0 73-76,78,85-86,88,90,92-93
+  s_46fda2c4b9e2cf::t_1fabc36d131f90 87,89,91
+tests/fc3d/check_primitives.py
+  s_46fda2c4b9e2cf::t_35dc64c84efa21 73-76
+hardware/servo/mg996r.json
+  s_46fda2c4b9e2cf::t_1a27a28b855171 16,18-19,21-22,24
+lib/fc3d/primitives.py
+  s_46fda2c4b9e2cf::t_0d4a3676bcd801 297,300
+  s_46fda2c4b9e2cf::t_63425b947ac986 249-255
+  s_46fda2c4b9e2cf::t_8731bd7fc84fd5 271-272,276
+  s_46fda2c4b9e2cf::t_073389b8a8b024 296
+  s_46fda2c4b9e2cf::t_5ba6020adfe392 274,280-281
+docs/todo-solidcraft.md
+  s_46fda2c4b9e2cf::t_5c476b75b7bc47 89-90,92-98,100-101
+  s_46fda2c4b9e2cf::t_111d9ccf19203c 86-88,91,99,102
+lib/core/checks.py
+  s_46fda2c4b9e2cf::t_789b1cb5dfc730 130-132
+  s_46fda2c4b9e2cf::t_14fe935f1ce7bf 97-129,133-156
+hardware/measurements/_TEMPLATE.md
+  s_46fda2c4b9e2cf::t_acb35eee128f34 11-12,14-15
+lib/core/schema.py
+  s_46fda2c4b9e2cf::t_2aaaa69cc0048c 116-124,129-133
+hardware/_schema.json
+  s_46fda2c4b9e2cf::t_69844ab6e03cb0 13
+skills/add-component/SKILL.md
+  s_46fda2c4b9e2cf::t_13e35f75316294 26-27,30-31
+tests/test_checks.py
+  s_46fda2c4b9e2cf::t_ddcbb89a8a7609 77,82,84
+  s_46fda2c4b9e2cf::t_d1a3c7c955be0d 12
+  s_46fda2c4b9e2cf::t_907daa84a7d2fb 60-62,64-76,78-81,83,85-86,89-90,98-106
+  s_46fda2c4b9e2cf::t_9770834323a74f 63
+  s_46fda2c4b9e2cf::t_2fc0667fc040c0 87-88,91-97
+lib/solidcraft/primitives.py
+  s_46fda2c4b9e2cf::t_df51ca5a5f77fe 272-278
+  s_46fda2c4b9e2cf::t_78e6e8f1e885d2 322,325
+  s_46fda2c4b9e2cf::t_1736ef0ec5931d 295-296,300
+  s_46fda2c4b9e2cf::t_0a198ef2100945 321
+  s_46fda2c4b9e2cf::t_30efdeefd2cc1f 298,304-305
+examples/servo-box/gate2.json
+  s_46fda2c4b9e2cf::t_c214c37f0772e0 10,12,99,104,108
+opencode.json
+  h_6a23d0aff4e58b 1-11
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.16",
+  "base_commit_sha": "724258c59ffb9ce4c07619afe7256cdfbf99d79a",
+  "prompts": {},
+  "humans": {
+    "h_6a23d0aff4e58b": {
+      "author": "peng.wang09 <pegn.wang09@msxf.com>"
+    }
+  },
+  "sessions": {
+    "s_46fda2c4b9e2cf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dacb2fd9affe5VyoU3pJKbVRO6",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "peng.wang09 <pegn.wang09@msxf.com>"
+    }
+  }
+}
