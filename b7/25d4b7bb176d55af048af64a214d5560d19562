@@ -1,0 +1,60 @@
+docs/checks.md
+  s_46fda2c4b9e2cf::t_a9f692f8de0e46 17-24
+  s_46fda2c4b9e2cf::t_f3b6ca49e25e08 68
+rules/20-parting-print.md
+  s_46fda2c4b9e2cf::t_3722b6cc71ca3b 21-37
+examples/servo-box/build_solidcraft.py
+  s_46fda2c4b9e2cf::t_a50536f98f8add 41
+prompts/gate2-interface-geometry.md
+  s_46fda2c4b9e2cf::t_2c14d60f4461d5 40,48
+docs/decisions.md
+  s_46fda2c4b9e2cf::t_cccf0200ae5221 80-104
+examples/servo-box/build.py
+  s_46fda2c4b9e2cf::t_bfd2dec4d01d6a 40-41
+lib/core/gate2.py
+  s_46fda2c4b9e2cf::t_beb4e97d7ed7c6 8
+  s_46fda2c4b9e2cf::t_1b44720967adbd 29,35,41-44
+lib/fc3d/primitives.py
+  s_46fda2c4b9e2cf::t_c6407be2709358 247,251-254,271-275,277-279
+  s_46fda2c4b9e2cf::t_26901b8f661944 308,311-315
+lib/solidcraft/primitives.py
+  s_46fda2c4b9e2cf::t_9702251daca553 270,274-277,294-298,300,302
+  s_46fda2c4b9e2cf::t_8305dbbb6724d8 332,335-339
+tests/fc3d/check_primitives.py
+  s_46fda2c4b9e2cf::t_a50536f98f8add 71
+  s_46fda2c4b9e2cf::t_9ca62265128068 77,80-83
+  s_46fda2c4b9e2cf::t_ab466233f64368 84
+AGENTS.md
+  s_46fda2c4b9e2cf::t_7ce00999a0d191 71
+lib/solidcraft/analysis.py
+  s_46fda2c4b9e2cf::t_19ec7f1089dc3e 3
+  s_46fda2c4b9e2cf::t_7c2223024d276a 257
+  s_46fda2c4b9e2cf::t_4566bc1a33eb46 206-221
+lib/fc3d/gates.py
+  s_46fda2c4b9e2cf::t_eebf87c56b826e 78-86,100
+tests/test_checks.py
+  s_46fda2c4b9e2cf::t_76c82b89fdb59d 107-122
+docs/todo-solidcraft.md
+  s_46fda2c4b9e2cf::t_aabbb2457f7872 93-95
+tests/solidcraft/test_primitives.py
+  s_46fda2c4b9e2cf::t_a50536f98f8add 67,74,96
+  s_46fda2c4b9e2cf::t_48cf8daaf33a8b 87-92
+examples/servo-box/gate2.json
+  s_46fda2c4b9e2cf::t_f1e3b73f747278 10,12,29,46,63,80
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.16",
+  "base_commit_sha": "b725d4b7bb176d55af048af64a214d5560d19562",
+  "prompts": {},
+  "sessions": {
+    "s_46fda2c4b9e2cf": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dacb2fd9affe5VyoU3pJKbVRO6",
+        "model": "deepseek-v4.1-flash-1017"
+      },
+      "human_author": "peng.wang09 <pegn.wang09@msxf.com>"
+    }
+  }
+}
