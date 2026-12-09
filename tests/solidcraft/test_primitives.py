@@ -109,6 +109,34 @@ def test_servo_bay_rejects_impossible_ear_data():
     assert "servo_ear_width_fits" in {c["id"] for c in f.failed()}
 
 
+def test_servo_bay_shaft_clearance_uses_boss_dia():
+    """模型里出轴座比花键粗：轴孔要按 max(轴径, 座径) 让开，否则装不到底。"""
+    servo = load_hardware("servo.mg90s")
+    f = P.servo_bay(servo, (0, 0, 0), open_to=-1.0)
+    shaft_cut = f.cut[3]
+    assert shaft_cut.dia == pytest.approx(max(servo["shaft"]["dia"],
+                                               servo["shaft"]["boss_dia"]) + 1.0)
+    assert f.meta["shaft_boss_dia"] == pytest.approx(servo["shaft"]["boss_dia"])
+
+
+def test_servo_bay_wire_notch_follows_the_model_opening():
+    """模型给出出线口时，缺口从机身壁往外开、并沿装入方向通到开口面。"""
+    servo = load_hardware("servo.mg996r")
+    body, ears, wire = servo["body"], servo["ears"], servo["wire"]
+    f = P.servo_bay(servo, (0, 0, 0), open_to=-1.0)
+    assert len(f.cut) == 1 + 2 + 1 + 1
+    notch = f.cut[4]
+    depth = (servo["envelope"]["l"] - body["l"]) / 2 + wire["notch"]["w"]
+    assert notch.length == pytest.approx(depth)          # 往外让开的深度
+    assert notch.width == pytest.approx(wire["notch"]["w"])
+    x_lo = notch.center[0] - notch.length / 2
+    assert x_lo == pytest.approx(body["l"] / 2)          # 从机身壁开始
+    z_lo, z_hi = notch.center[2] - notch.height / 2, notch.center[2] + notch.height / 2
+    assert z_lo <= wire["notch"]["z"]                    # 盖住线口下沿
+    assert z_hi >= wire["notch"]["z"] + wire["notch"]["h"]
+    assert ears["w"] <= body["w"] + 1e-9                 # 整宽耳板也合法
+
+
 def test_pcb_without_holes_needs_clamp():
     f = P.pcb_standoffs({"id": "x", "has_holes": False}, (0, 0, 0))
     assert f.meta["mode"] == "clamp_needed"

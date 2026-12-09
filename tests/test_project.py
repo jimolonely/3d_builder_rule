@@ -39,5 +39,7 @@ def test_example_blocks_export_until_measured():
     evals = {i.id: checks.evaluate(i, project.material) for i in project.interfaces}
     parting = {r.part: check_parting(r) for r in project.parting}
     text = render_project(project, evals, parting)
-    assert "hw:servo.mg90s:typical" in text
+    # 舵机几何已由 STEP 模型确认，但模型量不到的项（线材/质量）仍在待实测里
+    assert "hw:servo.mg90s:wire.exit" in text
+    assert "hw:pcb.esp32-s3-devkitc-1:typical" in text
     assert "STL 导出：禁止" in text

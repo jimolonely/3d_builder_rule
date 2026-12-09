@@ -113,9 +113,9 @@
       "role": ["transfer", "detach"],
       "load": { "type": "pull", "n": 9, "cycles": 500, "source": "假设: 0.18 N·m / 20 mm" },
       "method": "spline_mount",
-      "context": { "engagement_mm": 4.0, "axial_clamp": true, "second_support": true },
+      "context": { "engagement_mm": 3.0, "axial_clamp": true, "second_support": true },
       "assembly": { "order": 4, "tool_axis": "+Z", "access_mm": 6 },
-      "notes": "花键咬合 4 mm + M2 中心螺丝；摆臂远端另设 Ø3 第二支点"
+      "notes": "花键咬合 3 mm（MG90S 花键只有 3.5 高，模型量取）+ M2 中心螺丝；摆臂远端另设 Ø3 第二支点"
     },
     {
       "id": "IF-10",

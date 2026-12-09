@@ -13,8 +13,10 @@ description: 向 3d-builder 硬件库增加一个采购件（PCB/舵机/电机/�
 1. **哪一类？** `pcb` / `servo` / `motor` / `sensor` / `magnet` / `fastener`
 2. **型号或标识？**（如 `MG90S`、`ESP32-S3-DevKitC-1`、`NEMA17`）→ id 用
    `<class>.<slug>`，全小写
-3. **手上有卡尺吗？** 有 → 逐项实测（`verified`）；没有 → 先用公开资料常见值
-   （`typical`），并明确告诉用户"这些数会卡在门 2，导出前必须实测"
+3. **有 3D 模型吗？** 有 STEP → 放 `hardware/`，用 `cli stepderive` 出数、
+   `stepcheck` 对账（见 `docs/step-measure.md`），**不要再用卡尺估**。
+   没有 → 问卡尺：有就逐项实测（`verified`）；没有先用公开资料常见值
+   （`typical`），并说明"导出前必须实测"
 
 ## 第 2 步：按类问尺寸（一次只问一张表）
 
@@ -24,15 +26,19 @@ description: 向 3d-builder 硬件库增加一个采购件（PCB/舵机/电机/�
 |---|---|
 | `body.l/w/h` | 机身长、宽、高（不含耳、不含轴） |
 | `ears.z` | 耳**下**表面离机身底面的高度（装机时落在支架上的那个面）；顺带问清耳朵靠哪一端 |
-| `ears.w` | 耳宽（垂直于长边、居中）；**不许拿整机宽顶替**，SG90 只有 6.3 |
+| `ears.w` | 耳宽（垂直于长边、居中）。**可以是整机宽**（MG996R 就是一块整宽耳板），但必须写清楚，别让适配器去猜 |
 | `ears.thickness` | 耳厚 |
-| `ears.holes[].pos` | 两个耳孔中心相对机身底面中心的 x（左右各一个）；y 通常 0 |
-| `ears.holes[].dia` | 耳孔径（开口槽填槽宽） |
-| `ears.hole_type` | `hole` 封闭孔 / `slot_open` 外侧开口可滑入的槽；开口槽再加 `slot_depth`（槽心到耳端面） |
+| `ears.holes[].pos` | 耳孔中心相对机身底面中心（一侧可能有多个孔） |
+| `ears.holes[].dia` | 耳**孔**径（不是槽宽） |
+| `ears.hole_type` | `hole` 封闭孔 / `slot_open` 外侧开口可滑入的槽；开口槽再给 `slot_width`（槽宽）+ `slot_depth`（槽心到耳端面） |
 | `shaft.center` | 出轴中心相对机身底面中心的 x/y |
-| `shaft.dia` / `height_above_body` | 轴径、轴伸出高度 |
-| `wire.exit` / `dia` | 出线从哪一侧、线径 |
+| `shaft.dia` / `height_above_body` | 轴径、轴顶伸出机身的高度 |
+| `shaft.boss_dia` / `boss_height` | 花键下面那圈出轴座的直径/高度（比轴粗，仓位要一起让开） |
+| `wire.exit` / `dia` | 出线从哪一侧、线径；模型里有出线凸块时给 `wire.notch`（`side/z/h/w`，由 `stepderive` 给） |
 | `mass_g` | 质量 |
+
+模型量不到的项（线材、质量、扭矩）写进条目的 `pending`，报告会把它们列进
+待实测清单，STL 导出继续被拦。
 
 ### pcb
 
@@ -76,6 +82,7 @@ description: 向 3d-builder 硬件库增加一个采购件（PCB/舵机/电机/�
 
 ```bash
 python3.11 -m lib.core.cli hwcheck hardware/<class>/<id>.json
+python3.11 -m lib.core.cli stepcheck hardware/<class>/<id>.json   # 有 STEP 时
 ```
 
 再人工核对：

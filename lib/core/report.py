@@ -108,6 +108,8 @@ def render_project(project: Project, evals: dict[str, EvalResult],
             continue
         if hw.get("trust") != "verified":
             pending.append(f"hw:{p.hardware}:{hw.get('trust')}")
+        # 条目自己声明的待实测项（模型量不到的东西：线材、质量、扭矩……）
+        pending += [f"hw:{p.hardware}:{item}" for item in hw.get("pending") or []]
     pending = sorted(set(pending))
     out.append("")
     out.append("## 待实测清单")

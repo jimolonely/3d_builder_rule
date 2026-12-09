@@ -136,12 +136,21 @@ def servo_mock(servo):
         if ears.get("hole_type") == "slot_open":
             sgn = 1 if hx >= 0 else -1
             x_out = sgn * env["l"] / 2            # 槽朝耳端开口
+            slot_w = hole.get("slot_width") or d  # 槽宽可以不等于孔径
             solid = solid.cut(Part.makeBox(
-                abs(x_out - hx), d, ears["thickness"] + 2,
-                Vector(min(hx, x_out), hy - d / 2, ears["z"] - 1)))
+                abs(x_out - hx), slot_w, ears["thickness"] + 2,
+                Vector(min(hx, x_out), hy - slot_w / 2, ears["z"] - 1)))
+    # 出轴：先轴座（粗）再花键；height_above_body 已含轴座高度
+    z = b["h"]
+    boss_h = sh.get("boss_height") or 0.0
+    if boss_h:
+        solid = solid.fuse(Part.makeCylinder(
+            (sh.get("boss_dia") or sh["dia"]) / 2, boss_h,
+            Vector(sh["center"][0], sh["center"][1], z), Vector(0, 0, 1)))
+        z += boss_h
     solid = solid.fuse(Part.makeCylinder(
-        sh["dia"] / 2, sh["height_above_body"],
-        Vector(sh["center"][0], sh["center"][1], b["h"]), Vector(0, 0, 1)))
+        sh["dia"] / 2, sh["height_above_body"] - boss_h,
+        Vector(sh["center"][0], sh["center"][1], z), Vector(0, 0, 1)))
     return solid.translate(Vector(*SERVO_AT))
 
 

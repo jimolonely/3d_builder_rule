@@ -5,10 +5,11 @@ import json
 import sys
 from pathlib import Path
 
-from . import checks, decide
+from . import checks, decide, servo_step
 from .parting import check_parting
 from .report import render_project
 from .schema import Interface, Project, load_hardware, validate_hardware
+from .step import StepError
 
 
 def _eval_project(project: Project):
@@ -81,6 +82,33 @@ def cmd_hwshow(args) -> int:
     return 0
 
 
+def cmd_stepcheck(args) -> int:
+    """把一条硬件数据与它记录的 STEP 模型对账。"""
+    hw = json.loads(Path(args.file).read_text(encoding="utf-8"))
+    rel = (hw.get("source_model") or {}).get("file")
+    try:
+        model = servo_step.model_for(hw)
+        issues = servo_step.verify(hw, model, servo_step.frame_for(hw), tol=args.tol)
+    except StepError as exc:
+        issues = [str(exc)]
+    print(json.dumps({"id": hw.get("id"), "model": rel, "issues": issues},
+                     ensure_ascii=False, indent=2))
+    return 0 if not issues else 1
+
+
+def cmd_stepderive(args) -> int:
+    """从 STEP 直接量一份舵机参数（新建条目时抄进 JSON）。"""
+    from . import step
+    try:
+        derived = servo_step.derive(step.read(args.file))
+    except StepError as exc:
+        print(json.dumps({"file": args.file, "error": str(exc)},
+                         ensure_ascii=False, indent=2))
+        return 1
+    print(json.dumps(derived, ensure_ascii=False, indent=2))
+    return 0
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(prog="3d-builder")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -101,6 +129,15 @@ def main(argv=None) -> int:
     p = sub.add_parser("hwshow", help="打印一条硬件数据")
     p.add_argument("id")
     p.set_defaults(func=cmd_hwshow)
+
+    p = sub.add_parser("stepcheck", help="硬件数据 vs 它记录的 STEP 模型")
+    p.add_argument("file")
+    p.add_argument("--tol", type=float, default=0.02, help="允许偏差 mm")
+    p.set_defaults(func=cmd_stepcheck)
+
+    p = sub.add_parser("stepderive", help="从 STEP 量一份舵机参数（新建条目用）")
+    p.add_argument("file")
+    p.set_defaults(func=cmd_stepderive)
 
     args = parser.parse_args(argv)
     return args.func(args)

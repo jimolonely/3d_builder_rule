@@ -1,4 +1,5 @@
 {
+  "_stale": "舵机数据已改成从 hardware/MG90S.STEP 量取；本文件是旧数据的 CAD 产物，需按 docs/todo-solidcraft.md 重跑后才能当对照基准",
   "parts": {
     "base": {
       "size": [

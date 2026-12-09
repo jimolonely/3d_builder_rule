@@ -83,23 +83,33 @@ python3 examples/servo-box/build_solidcraft.py     # 5 件 + 门 2 + 朝向
 
 回归：`tests/solidcraft/`（无 `solidcraft-cli` 时整组 skip，不冒充通过）。
 
-## 待重跑（改过舵机耳座之后）
+## 待重跑（舵机数据改成从 STEP 量之后）
 
-`hardware/servo/mg90s.json` 的耳朵改成「靠出轴面 + 6.3 宽 + R1.05 开口槽」后，
-`servo_bay` 的耳座刀位变了（整机宽 → 6.3，仓底 → `z≈20`），门 2 必须重跑，
-不许沿用旧数：
+`hardware/servo/mg90s.json` 的形状**又变了**：现在是从用户给的
+`hardware/MG90S.STEP` 量的（耳宽 = 整机宽 12.2、耳下表面 `z=17.4`、
+机身顶 28.56、出轴在 `x=-5.2` 且带 ⌀7.3 轴座、开口槽宽 1.5 而孔径 2.7）。
+`servo_bay` 同步改成按 `shaft.boss_dia` 让开轴座；出线缺口在模型给了
+`wire.notch` 时从机身壁往外开。
 
-- ✅ `examples/servo-box/gate2.json`：已在 FreeCAD 里重跑（`gate2()` PASS，
-  无细条面、`cavities=0`）。base 体积 342.46→341.58 cm³（耳朵改窄、仓体改成
-  从底面切穿）；悬垂 619.34→569.46 mm²——旧的整宽耳座在仓底多出来 49.88 mm²
-  水平顶面，现在没了。
+因此 `examples/servo-box` 的 CAD 产物全部**过期**，必须重跑，不许沿用旧数：
+
+- ⏳ `examples/servo-box/gate2.json`：需要 FreeCAD。
 - ⏳ `examples/servo-box/gate2-solidcraft.json`：本机 `solidcraft-cli` 的
   AppImage 起不来（`GLIBC_2.32/2.33/2.34 not found`），`tests/solidcraft/
-  test_geometry.py` 整组因此变红（改耳座前就是红的）。上面「验证」表里的
-  411.73 cm³ / 619.34 vs 550.22 是**旧耳座**的对照结果，重跑后要换。
+  test_geometry.py` 整组因此变红（改舵机数据前就是红的）。
+- 两个文件都加了 `"_stale"` 标记：`test_servo_box_gate2_matches_freecad_reference`
+  读到就 skip，免得拿过期基准比出新几何"对不上"的假失败。重跑后删掉该键。
+- ⏳ `build.py::servo_mock()` 已跟着改（开口槽用 `slot_width`、出轴分轴座 +
+  花键两段），但没跑过；`insertion_clearance` 的 0 mm³ 要重测。
 
-`build.py` 的舵机仓放在 `z=3`，新耳座落在 `z≈22.7~25.6`，重跑时顺带看过：
-和 PCB 腔（`z=36~50`）、仓口都不打架。
+**重跑先看这里**：舵机机身从 22.6 高变成 28.56（模型量取），轴孔顶从 base 的
+`z≈32` 抬到 `z≈39`，而 PCB 腔在 `z=36~50`。第一眼就看 base 的 `cavities` 和
+`("servo","base")` 干涉：要么舵机仓顶还够，要么得挪 PCB 腔/舵机位置，别拿旧数交差。
+
+上面「验证」表里的 411.73 cm³ 等数字是**旧舵机数据**的对照结果，重跑后要换。
+纯 Python 那部分已经跟着更新并跑过：`cli check`、`cli stepcheck`、`pytest`。
+`report.md` 是 `cli check --out` 重新生成的，门 2 那行回到模板文案（原来是手写的
+"PASS"）——重跑 CAD 后再按结果改回去。
 
 ## 示例里的装配干涉（只做了 FreeCAD 侧）
 

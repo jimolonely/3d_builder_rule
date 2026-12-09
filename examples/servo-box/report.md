@@ -13,7 +13,7 @@
 | side_cover | print | - | - |
 | arm | print | - | - |
 | cable_clip | print | - | - |
-| servo | buy | servo.mg90s | typical |
+| servo | buy | servo.mg90s | verified |
 | mcu | buy | pcb.esp32-s3-devkitc-1 | typical |
 | magnet_base | buy | magnet.d8x3 | typical |
 | magnet_lid | buy | magnet.d8x3 | typical |
@@ -141,14 +141,14 @@
 | pin_depth_short | >= 5 | 6.0 | PASS |
 
 ### IF-09 servo ↔ arm
-花键咬合 4 mm + M2 中心螺丝；摆臂远端另设 Ø3 第二支点
+花键咬合 3 mm（MG90S 花键只有 3.5 高，模型量取）+ M2 中心螺丝；摆臂远端另设 Ø3 第二支点
 
 - 载荷：pull 9 N / 500 次，来源：假设: 0.18 N·m / 20 mm
 - 装配：第 4 步，方向 +Z，工具空间 6
 
 | 判据 | 要求 | 实际 | 结果 |
 |---|---|---|---|
-| spline_engagement_short | >= 3 mm 花键咬合 | 4.0 | PASS |
+| spline_engagement_short | >= 3 mm 花键咬合 | 3.0 | PASS |
 
 - 假设：load_assumption
 
@@ -181,10 +181,13 @@
 
 - [ ] hw:magnet.d8x3:typical
 - [ ] hw:pcb.esp32-s3-devkitc-1:typical
-- [ ] hw:servo.mg90s:typical
+- [ ] hw:servo.mg90s:mass_g
+- [ ] hw:servo.mg90s:torque_nm
+- [ ] hw:servo.mg90s:wire.dia
+- [ ] hw:servo.mg90s:wire.exit
 
 ## 门禁
 
 - 门 1 接口方案门：PASS
-- 门 2 接口几何门：PASS（FreeCAD `lib/fc3d/gates.py::gate2()` / SolidCraft `lib/solidcraft/gates.py::gate2()`）
+- 门 2 接口几何门：需跑 `lib/fc3d/gates.py::gate2()`（FreeCAD） 或 `lib/solidcraft/gates.py::gate2()`（SolidCraft）
 - STL 导出：禁止（待实测未清零）

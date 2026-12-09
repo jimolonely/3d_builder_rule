@@ -57,21 +57,25 @@ def test_hardware_library_loads_and_validates():
     assert hw["ears"]["holes"][0]["pos"][0] < 0 < hw["ears"]["holes"][1]["pos"][0]
 
 
-def test_mg90s_ears_are_tabs_not_full_width():
+def test_mg90s_ears_match_step_model():
+    """尺寸来自 hardware/MG90S.STEP：耳宽 = 整机宽、开口槽、耳在机身顶下方。"""
     hw = load_hardware("servo.mg90s")
-    ears = hw["ears"]
-    assert ears["w"] < hw["body"]["w"]      # 别退化成整机宽
-    assert ears["w"] == pytest.approx(6.3)
-    assert ears["w"] <= hw["body"]["w"] - 3.0
-    # 开口槽：槽心离耳端 2.3，耳单侧伸出 4.9
+    body, ears = hw["body"], hw["ears"]
+    assert ears["w"] == pytest.approx(body["w"])        # 模型里耳是整宽的
+    assert ears["w"] == pytest.approx(12.2)
+    assert ears["thickness"] == pytest.approx(2.5)
     assert ears["hole_type"] == "slot_open"
     for hole in ears["holes"]:
-        assert hole["slot_depth"] == pytest.approx(2.3)
+        assert hole["dia"] == pytest.approx(2.7)        # 孔径
+        assert hole["slot_width"] == pytest.approx(1.5)  # 槽宽，跟孔径不是一回事
         assert abs(hole["pos"][0]) + hole["slot_depth"] == pytest.approx(
             hw["envelope"]["l"] / 2)
-    # 耳朵靠出轴面，不是靠底面
-    assert ears["z"] > hw["body"]["h"] / 2
-    assert ears["z"] + ears["thickness"] == pytest.approx(hw["body"]["h"])
+    # 耳下表面 17.4，耳顶 19.9，机身顶 28.56：耳在机身顶下面，不贴出轴面
+    assert ears["z"] == pytest.approx(17.4)
+    assert ears["z"] + ears["thickness"] < body["h"]
+    # 出轴在 -X 侧，⌀7.3 的轴座要一起让开
+    assert hw["shaft"]["center"][0] == pytest.approx(-5.2)
+    assert hw["shaft"]["boss_dia"] == pytest.approx(7.3)
 
 
 def test_ear_checks_flag_wide_ear_and_hole_outside_tab():
@@ -88,6 +92,13 @@ def test_ear_checks_flag_wide_ear_and_hole_outside_tab():
     buried["ears"]["holes"][0]["pos"][0] = 11.0        # 孔心落到机身上
     failed = {c["id"] for c in servo_ear_checks(buried) if not c["pass"]}
     assert "servo_ear_hole_outside:ear_neg" in failed
+
+
+def test_slot_wider_than_hole_is_refused():
+    hw = load_hardware("servo.mg90s")
+    hw["ears"]["holes"][0]["slot_width"] = 3.0         # 槽比孔还宽 = 不是开口槽
+    failed = {c["id"] for c in servo_ear_checks(hw) if not c["pass"]}
+    assert "servo_ear_slot_width:ear_neg" in failed
 
 
 def test_open_slot_must_reach_ear_end():

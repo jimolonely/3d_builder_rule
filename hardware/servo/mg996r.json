@@ -2,38 +2,153 @@
   "id": "servo.mg996r",
   "class": "servo",
   "name": "MG996R 标准舵机",
-  "trust": "typical",
-  "source": "公开图纸常见值；耳位/轴位必须实测",
+  "trust": "verified",
+  "source": "几何量自 hardware/MG996R.STEP（sha256 见 source_model）；模型是 5 个 body 的装配，放置变换已解算。线材/质量/扭矩模型里没有，仍是典型值",
+  "source_model": {
+    "file": "hardware/MG996R.STEP",
+    "sha256": "55d03e6f4d6ecbb443c00e4ebd95f9c6b7fdbaa01c943e22e943861bfd55fa34",
+    "frame": {
+      "up": "Y",
+      "length": "X",
+      "width": "Z"
+    },
+    "note": "模型 body：底盖 + 机身 + 上盖(带整宽耳板) + 花键 + 出线护套；花键 body 有旋转放置，已按 ITEM_DEFINED_TRANSFORMATION 换算"
+  },
   "frame": {
     "origin": "机身底面中心",
     "z": "沿出轴方向（向上）",
-    "x": "机身长边方向",
-    "note": "装入方向 = -Z"
+    "x": "机身长边方向，+X 为出线侧",
+    "note": "装入方向 = -Z；轴心在 +X 侧（模型 X=+10.1），出线护套也在 +X"
   },
-  "envelope": { "l": 55.0, "w": 20.0, "h": 38.0 },
-  "body": { "l": 40.0, "w": 20.0, "h": 36.5 },
+  "envelope": {
+    "l": 54.0,
+    "w": 19.7,
+    "h": 45.6
+  },
+  "body": {
+    "l": 39.9,
+    "w": 19.7,
+    "h": 38.6
+  },
   "ears": {
-    "w": 20.0,
-    "thickness": 3.0,
-    "z": 7.0,
+    "w": 19.7,
+    "thickness": 2.4,
+    "z": 28.3,
     "hole_type": "hole",
     "holes": [
-      { "id": "ear_neg", "pos": [-24.75, 0, 7.0], "axis": [0, 0, 1], "dia": 3.2, "fastener": "M3" },
-      { "id": "ear_pos", "pos": [24.75, 0, 7.0], "axis": [0, 0, 1], "dia": 3.2, "fastener": "M3" }
+      {
+        "id": "ear_neg_1",
+        "pos": [
+          -24.711,
+          -4.925,
+          28.3
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "dia": 4.2,
+        "fastener": "M4"
+      },
+      {
+        "id": "ear_neg_2",
+        "pos": [
+          -24.711,
+          4.925,
+          28.3
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "dia": 4.2,
+        "fastener": "M4"
+      },
+      {
+        "id": "ear_pos_1",
+        "pos": [
+          24.711,
+          -4.925,
+          28.3
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "dia": 4.2,
+        "fastener": "M4"
+      },
+      {
+        "id": "ear_pos_2",
+        "pos": [
+          24.711,
+          4.925,
+          28.3
+        ],
+        "axis": [
+          0,
+          0,
+          1
+        ],
+        "dia": 4.2,
+        "fastener": "M4"
+      }
     ],
-    "note": "耳孔距 49.5（typical）；z = 耳下表面 7.0（旧数据把 10 当耳上表面，这里按新语义平移）；耳宽按整机宽 20 记，待实测"
+    "note": "模型是一块整宽耳板（19.7）+ 4 个封闭孔 ⌀4.2，孔位 ±24.711 / ±4.925（孔距 49.42 × 9.85）；常见 MG996R 只有单侧 1 孔，这里以模型为准"
   },
   "shaft": {
-    "center": [10.0, 0, 36.5],
-    "dia": 6.0,
-    "height_above_body": 5.0,
+    "center": [
+      10.1,
+      0,
+      38.6
+    ],
+    "dia": 5.95,
+    "height_above_body": 7.0,
+    "boss_dia": 13.1,
+    "boss_height": 2.0,
     "spline": "25T (typical)",
-    "note": "轴心偏移必须实测"
+    "note": "模型：花键 ⌀5.95（中央 ⌀2.5 螺钉孔，不进硬件条目）；机身顶面到花键顶 7.0 = 凸台 2.0 + 花键 5.0；凸台 ⌀13.1 决定轴孔"
   },
-  "wire": { "exit": "-X", "dia": 2.0, "notch_min": 5.0, "length": 300 },
+  "wire": {
+    "exit": "+X",
+    "dia": 2.0,
+    "length": 300,
+    "notch_min": 6.7,
+    "notch": {
+      "side": "+X",
+      "z": 2.75,
+      "h": 4.25,
+      "w": 6.7
+    },
+    "note": "模型 +X 侧离底 2.75~7.0 有个 5×4.25×6.7 的凸块，按出线护套让位：仓位从机身壁往外让开，且沿装入方向通到开口面。凸块几何是模型量的；线材本身（朝向/线径）仍是典型值"
+  },
   "mass_g": 55.0,
   "torque_nm": 0.98,
+  "pending": [
+    "wire.exit",
+    "wire.dia",
+    "mass_g",
+    "torque_nm"
+  ],
   "keepouts": [
-    { "id": "output_sweep", "type": "cylinder", "pos": [10.0, 0, 36.5], "axis": [0, 0, 1], "dia": 80, "len": 10 }
+    {
+      "id": "output_sweep",
+      "type": "cylinder",
+      "pos": [
+        10.1,
+        0,
+        45.6
+      ],
+      "axis": [
+        0,
+        0,
+        1
+      ],
+      "dia": 80,
+      "len": 10
+    }
   ]
 }

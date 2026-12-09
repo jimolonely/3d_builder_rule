@@ -2,40 +2,50 @@
   "id": "servo.mg90s",
   "class": "servo",
   "name": "MG90S 9g 金属齿舵机（SG90 同壳）",
-  "trust": "typical",
-  "source": "SG90_Model_A 图纸（Wander linger 2022/09/27）常见值；耳位/耳厚/轴位必须实测后改 verified",
+  "trust": "verified",
+  "source": "几何量自 hardware/MG90S.STEP（SolidWorks 模型，sha256 见 source_model）；线材/质量/扭矩模型里没有，仍是典型值",
+  "source_model": {
+    "file": "hardware/MG90S.STEP",
+    "sha256": "55985919253b017926e88bc403407aee6ef290e8afc085de0b72f5bafa2ca999",
+    "frame": { "up": "Y", "length": "X", "width": "Z" },
+    "note": "模型为单实体：Y 出轴向上、X 长边、Z 宽度，底面 y=0。量法与回归见 docs/step-measure.md、cli stepcheck"
+  },
   "frame": {
     "origin": "机身底面中心",
     "z": "沿出轴方向（向上）",
     "x": "机身长边方向，+X 为出线侧",
-    "note": "装入方向 = -Z；耳朵靠出轴面（z 高）那一端"
+    "note": "装入方向 = -Z；轴心在 -X 侧（模型 X=-5.2），出线在 +X"
   },
-  "envelope": { "l": 32.4, "w": 12.6, "h": 22.6 },
-  "body": { "l": 22.6, "w": 12.6, "h": 22.6 },
+  "envelope": { "l": 32.35, "w": 12.2, "h": 34.84 },
+  "body": { "l": 22.6, "w": 12.2, "h": 28.56 },
   "ears": {
-    "w": 6.3,
+    "w": 12.2,
     "thickness": 2.5,
-    "z": 20.1,
+    "z": 17.4,
     "hole_type": "slot_open",
     "holes": [
-      { "id": "ear_neg", "pos": [-13.9, 0, 20.1], "axis": [0, 0, 1], "dia": 2.1, "slot_depth": 2.3, "fastener": "M2" },
-      { "id": "ear_pos", "pos": [13.9, 0, 20.1], "axis": [0, 0, 1], "dia": 2.1, "slot_depth": 2.3, "fastener": "M2" }
+      { "id": "ear_neg", "pos": [-13.5, 0, 17.4], "axis": [0, 0, 1], "dia": 2.7, "slot_width": 1.5, "slot_depth": 2.675, "fastener": "M2" },
+      { "id": "ear_pos", "pos": [13.5, 0, 17.4], "axis": [0, 0, 1], "dia": 2.7, "slot_width": 1.5, "slot_depth": 2.675, "fastener": "M2" }
     ],
-    "note": "按图纸：耳宽 6.3（居中，不是整机宽）；单侧伸出 4.9（=32.4-22.6）；R1.05 开口槽，槽心离耳端 2.3 → 耳孔距 27.8；耳下表面距出轴面 2.5 → ears.z=22.6-2.5=20.1（z 是耳下表面，往上是耳厚 2.5）"
+    "note": "模型量取：耳宽 = 整机宽 12.2（不是旧值的 6.3）；耳在机身高 17.4~19.9（离出轴面 8.7，不是 2.5）；孔 ⌀2.7 + 开口槽宽 1.5，槽心到耳端 2.675（孔距 27.0）"
   },
   "shaft": {
-    "center": [3.0, 0, 22.6],
-    "dia": 4.8,
-    "height_above_body": 4.5,
+    "center": [-5.2, 0, 28.56],
+    "dia": 5.0,
+    "height_above_body": 6.28,
+    "boss_dia": 7.3,
+    "boss_height": 2.78,
     "spline": "21T (typical)",
-    "note": "图纸：出轴面 ⌀14.5 凸台高 4.6，轴心距机身端 11 → 相对机身中心约 ±0.3；现在的 +3.0 是旧值，符号未核实，待实测"
+    "note": "模型：轴心在长边 -X 侧 5.2；花键 ⌀5.0 高出机身 6.28，下面还有 ⌀7.3×2.78 的输出座（仓要一起让开）"
   },
-  "wire": { "exit": "+X", "dia": 1.6, "notch_min": 4.0, "length": 250 },
+  "wire": { "exit": "+X", "dia": 1.6, "notch_min": 4.0, "length": 250,
+            "note": "模型不含线材：方向/线径/长度仍是典型值，进 pending" },
   "mass_g": 13.4,
   "torque_nm": 0.18,
+  "pending": ["wire.exit", "wire.dia", "mass_g", "torque_nm"],
   "keepouts": [
-    { "id": "output_sweep", "type": "cylinder", "pos": [3.0, 0, 22.6], "axis": [0, 0, 1], "dia": 60, "len": 8 },
-    { "id": "wire_bend", "type": "box", "min": [11.4, -4, -2], "max": [30, 4, 10] }
+    { "id": "output_sweep", "type": "cylinder", "pos": [-5.2, 0, 34.84], "axis": [0, 0, 1], "dia": 60, "len": 8 },
+    { "id": "wire_bend", "type": "box", "min": [11.3, -4, 0], "max": [30, 4, 10] }
   ],
   "checks": { "min_wall_mm": 1.6, "ear_screw_access_mm": 8 }
 }

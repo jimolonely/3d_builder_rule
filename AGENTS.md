@@ -44,6 +44,7 @@ tests/        决策用例、反例、校核单测、FreeCAD / SolidCraft 原语
 ```bash
 python3.11 -m lib.core.cli check examples/servo-box/project.json   # 门1 + 静态判据
 python3.11 -m lib.core.cli decide -i req.json                      # 单接口选型
+python3.11 -m lib.core.cli stepcheck hardware/servo/mg90s.json     # 硬件数据 vs STEP 模型
 python3.11 -m pytest tests -q                                      # 回归
 ```
 

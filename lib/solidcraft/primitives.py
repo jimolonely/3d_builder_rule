@@ -318,23 +318,36 @@ def servo_bay(servo: dict, origin, open_to, axis="+Z", wall=2.0, clearance=0.4,
                 (x - ear_l / 2, o[1] - (ear_w + clearance) / 2, ez_lo)))
 
     sc = shaft["center"]
-    f.cut.append(Cylinder(shaft["dia"] + 1.0,
+    clear_dia = max(shaft.get("boss_dia") or 0.0, shaft["dia"]) + 1.0
+    f.cut.append(Cylinder(clear_dia,
                           body["h"] + shaft["height_above_body"] + 2.0,
                           (o[0] + sc[0], o[1] + sc[1], o[2] - 0.5), "+Z"))
 
-    wx = wire["notch_min"]
     side = wire["exit"]
-    hx = (env["l"] / 2) if "+X" in side else -(env["l"] / 2)
-    f.cut.append(oriented_box_from_origin(
-        wx, wx, body["h"],
-        (o[0] + hx - (0 if "+X" in side else wx), o[1] - wx / 2, o[2])))
+    notch = wire.get("notch")
+    wx = max(wire.get("notch_min") or 0.0, (notch or {}).get("w") or 0.0)
+    if notch:
+        # 模型给了出线口：从机身壁往外让开，并沿装入方向通到开口面
+        side = notch.get("side") or side
+        depth = (env["l"] - body["l"]) / 2 + wx
+        z_lo = min(open_to, o[2] + notch["z"])
+        z_hi = max(open_to, o[2] + notch["z"] + notch["h"]) + 1.0
+        x0 = (o[0] + body["l"] / 2) if "+X" in side else (o[0] - body["l"] / 2 - depth)
+        f.cut.append(oriented_box_from_origin(
+            depth, wx, z_hi - z_lo, (x0, o[1] - wx / 2, z_lo)))
+    else:
+        hx = (env["l"] / 2) if "+X" in side else -(env["l"] / 2)
+        f.cut.append(oriented_box_from_origin(
+            wx, wx, body["h"],
+            (o[0] + hx - (0 if "+X" in side else wx), o[1] - wx / 2, o[2])))
 
     f.meta = {"servo": servo["id"],
               "ear_holes": [h["pos"] for h in ears["holes"]],
               "ear_w": ear_w, "ear_z": ear_z,
               "hole_type": ears.get("hole_type", "hole"),
               "open_to": open_to,
-              "shaft_center": sc, "body": body}
+              "shaft_center": sc, "shaft_boss_dia": shaft.get("boss_dia"),
+              "body": body}
     f.checks = [
         check("servo_bay_blind",
               f"open_to 必须在机身之外（<= {round(o[2], 3)} 或 >= "
@@ -343,8 +356,8 @@ def servo_bay(servo: dict, origin, open_to, axis="+Z", wall=2.0, clearance=0.4,
               "开口面落在舵机自己的占位里 = 舵机把腔堵死，还是装不进"),
         *checks.servo_ear_checks(servo),
         check("servo_wall_thin", ">= 1.6", wall, wall >= 1.6),
-        check("servo_wire_notch", f">= {wire['notch_min']}", wx,
-              wx >= wire["notch_min"]),
+        check("servo_wire_notch", f">= {wire.get('notch_min', wx)}", wx,
+              wx >= (wire.get("notch_min") or wx)),
     ]
     return f
 

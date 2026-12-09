@@ -97,9 +97,11 @@ def _load_example():
 def test_servo_box_gate2_matches_freecad_reference():
     """示例工程与 FreeCAD 的 gate2.json 对照（体积/包络/干涉/判定）。"""
     example = _load_example()
-    parts, report = example.run(verbose=False)
     ref = json.loads((ROOT / "examples/servo-box/gate2.json")
                      .read_text(encoding="utf-8"))
+    if ref.get("_stale"):
+        pytest.skip(ref["_stale"])
+    parts, report = example.run(verbose=False)
 
     assert report["pass"] == ref["pass"]
     assert report["issues"] == ref["issues"]

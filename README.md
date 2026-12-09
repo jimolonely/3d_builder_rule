@@ -35,6 +35,8 @@ python3 examples/servo-box/build_solidcraft.py  # 输出 gate2-solidcraft.json
    拆件（`parting.py`）、报告（`report.py`）。
 2. **数据层** `constants/` + `hardware/`：打印机、紧固件、材料、公差、采购件真实特征。
    数据分 `verified / typical / placeholder` 三级；未清零不许出 STL。
+   舵机尺寸从 STEP 模型量（`cli stepderive`），并用 `cli stepcheck` 回归，
+   见 `docs/step-measure.md`。
 3. **几何层** `lib/fc3d` / `lib/solidcraft`：同一组 9 个接口原语（热熔柱、自攻柱、
    通孔、磁铁对、销、卡扣、止口、PCB、舵机仓），参数化、自检、可回归。
    判据共用 `lib/core`，两个 CAD 只是投影方式不同。

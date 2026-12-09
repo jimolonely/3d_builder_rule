@@ -99,9 +99,11 @@ def servo_ear_checks(servo: dict) -> list[dict]:
 
     语义（与 `hardware/measurements/_TEMPLATE.md` 对齐）：
     - `ears.z` = 耳**下**表面距机身底面的高度（装机时落在支架上的那个面）；
-    - `ears.w` = 耳宽（Y 向、居中），必填——缺了适配器只能退回整机宽，那是错的；
-    - `ears.hole_type` = `hole`（封闭孔）或 `slot_open`（外侧开口、可从侧面滑入的槽），
-      槽宽 = `holes[].dia`，`holes[].slot_depth` = 槽心到耳端面的距离。
+    - `ears.w` = 耳宽（垂直于长边、居中），必填。可以是整机宽（耳板），
+      但缺省退回整机宽就不知道是哪种，所以必填；
+    - `ears.hole_type` = `hole`（封闭孔）或 `slot_open`（外侧开口、可从侧面滑入的槽）；
+    - `holes[].dia` = **孔径**（不是槽宽）；开口槽另给 `slot_width`（槽宽）和
+      `slot_depth`（槽心到耳端面）。
 
     返回与 `geom.check` 同结构的 dict 列表。
     """
@@ -129,7 +131,7 @@ def servo_ear_checks(servo: dict) -> list[dict]:
     if ok_w and body_w:
         add("servo_ear_width_fits", f"耳宽 <= 机身宽 {body_w}", w,
             w <= body_w + 1e-6,
-            "耳是机身侧面伸出的台，比机身宽就画进了空处；更窄是正常的（SG90 只有 6.3）")
+            "耳是机身侧面伸出的台/板，比机身宽就画进了空处；整宽耳板（如 MG996R）也算过")
     if isinstance(z, (int, float)) and isinstance(t, (int, float)) and body.get("h"):
         add("servo_ear_z_inside", f"0 <= z 且 z+耳厚 <= 机身 {body['h']}",
             [z, round(z + t, 3)], 0 <= z and z + t <= body["h"] + 1e-6,
@@ -146,10 +148,16 @@ def servo_ear_checks(servo: dict) -> list[dict]:
             [x, y, dia], in_tab,
             "孔心落到机身或耳外 = 打印件压不住耳")
         if slot:
+            slot_w = hole.get("slot_width") or 0
             depth = hole.get("slot_depth") or 0
+            add(f"servo_ear_slot_width:{hole.get('id')}",
+                f"槽宽 > 0 且 <= 孔径 {dia}", slot_w,
+                0 < slot_w <= dia + 1e-6,
+                "槽比孔还宽就不是开口槽，该按 hole 记")
             add(f"servo_ear_slot_not_open:{hole.get('id')}",
-                "开口槽：槽深 > d/2 且槽通到耳端", [dia, depth],
-                depth > dia / 2 and abs(x) + depth >= env_l / 2 - 1e-6,
+                "开口槽：槽深 > 槽宽/2 且槽通到耳端",
+                [slot_w, depth],
+                depth > slot_w / 2 and abs(x) + depth >= env_l / 2 - 1e-6,
                 "槽没开到耳端就不是滑入槽，螺钉进不去")
     return out
 

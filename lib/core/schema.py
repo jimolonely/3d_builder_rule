@@ -127,13 +127,28 @@ def validate_hardware(hw: dict) -> list[str]:
             if len(pos) != 3 or not all(isinstance(v, (int, float)) for v in pos):
                 issues.append(f"耳孔 {hole.get('id')} 的 pos 必须是 [x,y,z]")
             if not isinstance(hole.get("dia"), (int, float)):
-                issues.append(f"耳孔 {hole.get('id')} 缺少 dia（开口槽填槽宽）")
-            if hole_type == "slot_open" and not isinstance(
-                    hole.get("slot_depth"), (int, float)):
-                issues.append(f"开口槽 {hole.get('id')} 缺少 slot_depth（槽心到耳端）")
+                issues.append(f"耳孔 {hole.get('id')} 缺少 dia（耳孔径，不是槽宽）")
+            if hole_type == "slot_open":
+                if not isinstance(hole.get("slot_width"), (int, float)):
+                    issues.append(f"开口槽 {hole.get('id')} 缺少 slot_width（槽宽，与孔径不同）")
+                if not isinstance(hole.get("slot_depth"), (int, float)):
+                    issues.append(f"开口槽 {hole.get('id')} 缺少 slot_depth（槽心到耳端）")
         shaft = hw.get("shaft") or {}
         if "center" not in shaft:
             issues.append("缺少 shaft.center（轴心相对机身，不许默认居中）")
+        for key in ("dia", "height_above_body"):
+            if not isinstance(shaft.get(key), (int, float)):
+                issues.append(f"缺少 shaft.{key}")
+        if not isinstance(shaft.get("boss_dia"), (int, float)):
+            issues.append("缺少 shaft.boss_dia（出轴座直径；仓位轴孔要按 max(轴径, 座径) 让开）")
+        wire = hw.get("wire") or {}
+        notch = wire.get("notch")
+        if notch is not None:
+            for key in ("z", "h", "w"):
+                if not isinstance(notch.get(key), (int, float)):
+                    issues.append(f"wire.notch 缺少 {key}")
+            if notch.get("side") not in (None, "+X", "-X"):
+                issues.append("wire.notch.side 必须是 +X 或 -X")
     if cls == "pcb":
         if not isinstance(hw.get("thickness"), (int, float)):
             issues.append("缺少 pcb.thickness")
